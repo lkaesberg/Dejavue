@@ -14,7 +14,8 @@
 # Coolify: Build Pack = Docker Compose · Compose file = /docker-compose.coolify.yml
 
 x-env: &env
-  DATABASE_URL: postgres://dejavue:${POSTGRES_PASSWORD:?}@postgres:5432/dejavue
+  DATABASE_URL: postgres://dejavue:${POSTGRES_PASSWORD:?}@postgres:5432/dejavue${DEJAVUE_DB_QUERY:-}
+  NODE_EXTRA_CA_CERTS: /run/dejavue-db-ca.crt
   NODE_ENV: production
   LOG_LEVEL: ${LOG_LEVEL:-info}
   # pino-pretty isn't bundled into the images — JSON logs everywhere.
@@ -87,6 +88,8 @@ x-app: &app
     dockerfile: Dockerfile
   image: dejavue:latest
   environment: *env
+  volumes:
+    - ${DEJAVUE_DB_CA_PATH:-/etc/ssl/certs/ca-certificates.crt}:/run/dejavue-db-ca.crt:ro
   restart: unless-stopped
 
 services:
@@ -159,6 +162,7 @@ services:
     # model across restarts. Loaded it measures ~1.6 GB, hence the headroom below.
     volumes:
       - dejavue_models:/app/.models
+      - ${DEJAVUE_DB_CA_PATH:-/etc/ssl/certs/ca-certificates.crt}:/run/dejavue-db-ca.crt:ro
     healthcheck:
       test: ['CMD-SHELL', 'curl -fsS http://127.0.0.1:8090/health || exit 1']
       interval: 30s
