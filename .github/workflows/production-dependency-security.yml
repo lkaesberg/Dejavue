@@ -1,0 +1,103 @@
+name: Production dependency security updates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '16 2 * * *'
+permissions: {}
+concurrency:
+  group: production-dependency-security
+  cancel-in-progress: false
+jobs:
+  select:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      found: ${{ steps.pick.outputs.found }}
+      number: ${{ steps.pick.outputs.number }}
+      base: ${{ steps.pick.outputs.base }}
+      head: ${{ steps.pick.outputs.head }}
+      builds: ${{ steps.pick.outputs.builds }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_TARGETS: '{".":[["Dockerfile","."]]}'
+        run: python3 .github/scripts/production_security_candidates.py
+  build:
+    needs: select
+    if: needs.select.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    outputs:
+      tree: ${{ steps.integrate.outputs.tree }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.select.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.select.outputs.base }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Integrate the signed patch with the current production commit
+        id: integrate
+        env:
+          HEAD: ${{ needs.select.outputs.head }}
+        run: |
+          git -c user.name=security-build -c user.email=security-build@users.noreply.github.com merge --no-ff --no-commit "$HEAD"
+          echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
+      - name: Build the production image from the proposed merge
+        env:
+          DOCKERFILE: ${{ matrix.target.dockerfile }}
+          CONTEXT: ${{ matrix.target.directory }}
+        run: docker build --pull --file "$DOCKERFILE" "$CONTEXT"
+  apply:
+    needs: [select, build]
+    if: needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+      statuses: read
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.select.outputs.base }}
+          fetch-depth: 0
+      - name: Publish the tested merge only while its base and approvals are current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.select.outputs.number }}
+          BASE: ${{ needs.select.outputs.base }}
+          HEAD: ${{ needs.select.outputs.head }}
+          TESTED_TREE: ${{ needs.build.outputs.tree }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          test "$(git rev-parse HEAD)" = "$BASE"
+          gh api "$api/pulls/$PR" | jq -e --arg head "$HEAD" '.state=="open" and (.draft|not) and .user.login=="dependabot[bot]" and .head.sha==$head and .base.ref=="main" and .mergeable==true and .mergeable_state=="clean"' >/dev/null
+          gh api --paginate "$api/pulls/$PR/reviews" --slurp | jq -e 'flatten | all(.state!="CHANGES_REQUESTED")' >/dev/null
+          for sha in "$HEAD" "$(gh api "$api/pulls/$PR" --jq .merge_commit_sha)"; do
+            gh api --paginate "$api/commits/$sha/check-runs?per_page=100" --slurp | jq -e '[.[].check_runs[]] | all(.status=="completed" and (.conclusion=="success" or .conclusion=="skipped" or .conclusion=="neutral"))' >/dev/null
+            gh api "$api/commits/$sha/status" | jq -e '.total_count==0 or .state=="success"' >/dev/null
+          done
+          test "$(gh api "$api/git/ref/heads/main" --jq .object.sha)" = "$BASE"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' merge --no-ff -m "Merge tested dependency security fix #$PR" "$HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TESTED_TREE"
+          MERGE=$(git rev-parse HEAD)
+          git push origin "$MERGE:refs/heads/main"
+
