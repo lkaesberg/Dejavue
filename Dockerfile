@@ -1,6 +1,6 @@
 # Shared image for bot / worker / web / migrate. The service command selects
 # which app to run (see docker-compose.yml).
-FROM node:24.24.0
+FROM node:26.14.0
 
 # pnpm via corepack (version pinned by package.json "packageManager")
 RUN corepack enable
