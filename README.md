@@ -7,7 +7,7 @@
 <a><img src="images/app-icon-2048-rounded.png" alt="Dejavue" width="128" height="128" title="Dejavue"></a>
   <h3 align="center">Dejavue</h3>
   <p align="center">
-    Stop answering the same question twice — duplicate detection and a searchable knowledge base for Discord<br />
+    A Discord bot that finds earlier answers when someone asks the same question again<br />
     <p align="center">
   <a href="https://github.com/lkaesberg/Dejavue/actions/workflows/ci.yml"><img src="https://github.com/lkaesberg/Dejavue/actions/workflows/ci.yml/badge.svg" alt="Build Status"></a>
   <a href="https://github.com/lkaesberg/Dejavue/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lkaesberg/Dejavue" alt="License"></a>
@@ -56,10 +56,10 @@
 
 ## 📖 About
 
-**Dejavue** is a Discord bot for help and Q&A channels. It catches duplicate questions the moment
-they're posted, drives a clean *mark-solved* workflow, and turns every solved thread into a
-searchable archive — inside Discord, on a public SEO-friendly website, and (on the top tier) as an
-**MCP server** your AI tools can query.
+When a question comes up again in a Discord help forum, **Dejavue** suggests a thread where
+someone already solved it. Mark a reply as the solution and the next person can find it in search.
+You can also publish solved threads on a help site. On Pro and Max, members can search
+that site from their AI tools through an **MCP server**.
 
 It's useful for any server where the same questions keep coming back:
 

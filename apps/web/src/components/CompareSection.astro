@@ -45,7 +45,7 @@ const rows: Row[] = [
     ],
   },
   {
-    label: 'Mark-solved workflow with solved tags',
+    label: 'Lets members mark a thread as solved',
     cells: [
       { mark: 'yes', note: 'Button, form or right-click; tags swap automatically' },
       { mark: 'yes', note: '“Mark Solution” command and solved tag' },
@@ -54,7 +54,7 @@ const rows: Row[] = [
     ],
   },
   {
-    label: 'Covers regular text channels, not only forums',
+    label: 'Also works in regular text channels',
     cells: [
       { mark: 'yes', note: 'Splits the chat into conversations' },
       { mark: 'partial', note: 'Threads only; can open one per message' },
@@ -143,8 +143,8 @@ const today = [
   <div class="compare__inner">
     <div class="compare__head">
       <div class="compare__eyebrow">Why Dejavue</div>
-      <h2 id="compare-title" class="compare__title">The answer exists. Someone types it again anyway.</h2>
-      <p class="compare__lede">In a busy help channel the same questions come back every week. A moderator digs up the old thread or writes the answer from scratch. Volunteers lose evenings to it, and support teams pay for it in hours.</p>
+      <h2 id="compare-title" class="compare__title">What happens when someone asks again?</h2>
+      <p class="compare__lede">You remember fixing this bug last month. Was the thread called “Login failed” or “Stuck on the welcome screen”? Here’s how each tool helps you find it.</p>
     </div>
 
     <div class="compare__story">
@@ -164,7 +164,7 @@ const today = [
         <ul class="compare__ours">
           <li><span class="compare__tick" aria-hidden="true">✓</span>Checks every new post in your help forums against the threads you already solved.</li>
           <li><span class="compare__tick" aria-hidden="true">✓</span>Replies with the match a few seconds later. One click posts that answer and closes the question.</li>
-          <li><span class="compare__tick" aria-hidden="true">✓</span>Files each solved thread for search and your public help site, so the next repeat gets caught too.</li>
+          <li><span class="compare__tick" aria-hidden="true">✓</span>Adds solved threads to search and, if you opt in, to your public help site.</li>
         </ul>
       </div>
     </div>

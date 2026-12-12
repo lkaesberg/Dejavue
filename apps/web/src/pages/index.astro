@@ -58,10 +58,10 @@ const ghostBtn = 'background:rgba(244,245,255,0.06); border:1px solid rgba(244,2
 // AI usage is metered in AI credits: 1 credit = 1,000 model tokens (a drafted
 // answer ≈ 0.8 credits, a thread summary ≈ 3). Keep in sync with README + core.
 const tiers = [
-  { name: 'Free', price: '€0', per: '', tag: 'The full search experience, on a small archive.', bg: 'rgba(27,29,51,0.45)', border: 'rgba(244,245,255,0.08)', pill: '', pillStyle: '', cta: 'Add to Discord', btnStyle: ghostBtn, feats: ['3 forum channels', '3 tracked text channels', 'Semantic duplicate detection & search', 'Mark-solved + archive (2,500 messages)', 'Stale-question nudges · full analytics', 'Public website on your subdomain (shows one cookieless ad)'] },
-  { name: 'Plus', price: '€4.99', per: '/mo', tag: 'Adds AI answers, summaries and your own branding.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(244,245,255,0.1)', pill: '', pillStyle: '', cta: 'Choose Plus', btnStyle: ghostBtn, feats: ['15 forum channels', '15 tracked text channels', '25,000 indexed messages', 'AI-drafted answers · 250 credits / mo', 'AI summaries · clustering · auto-FAQ', 'AI-summarized website pages', 'Public website · no ads, no Dejavue branding'] },
-  { name: 'Pro', price: '€9.99', per: '/mo', tag: 'Room to grow, plus your answers inside Claude & ChatGPT.', bg: 'linear-gradient(180deg, rgba(79,70,229,0.2), rgba(27,29,51,0.6))', border: 'rgba(167,139,250,0.4)', pill: 'MOST POPULAR', pillStyle: 'background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#fff;', cta: 'Choose Pro', btnStyle: featBtn, feats: ['50 forum channels', '50 tracked text channels', '250,000 indexed messages', '2,500 AI credits / mo (≈3,000 drafts)', 'Your answers inside Claude & ChatGPT (MCP)', 'Everything in Plus'] },
-  { name: 'Max', price: '€24.99', per: '/mo', tag: 'Unlimited scale for the largest communities.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(45,212,191,0.3)', pill: 'UNLIMITED', pillStyle: 'background:linear-gradient(135deg,#2DD4BF,#5EEAD4); color:#052E28;', cta: 'Choose Max', btnStyle: ghostBtn, feats: ['Unlimited channels & archive', 'Unlimited AI-summarized website pages', '12,000 AI credits / mo', 'Priority support', 'Everything in Pro'] },
+  { name: 'Free', price: '€0', per: '', tag: 'Search up to 2,500 messages.', bg: 'rgba(27,29,51,0.45)', border: 'rgba(244,245,255,0.08)', pill: '', pillStyle: '', cta: 'Add to Discord', btnStyle: ghostBtn, feats: ['3 forum channels', '3 tracked text channels', 'Semantic duplicate detection & search', 'Mark-solved + archive (2,500 messages)', 'Stale-question nudges · full analytics', 'Public website on your subdomain (shows one cookieless ad)'] },
+  { name: 'Plus', price: '€4.99', per: '/mo', tag: 'Get AI drafts and an ad-free help site.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(244,245,255,0.1)', pill: '', pillStyle: '', cta: 'Choose Plus', btnStyle: ghostBtn, feats: ['15 forum channels', '15 tracked text channels', '25,000 indexed messages', 'AI-drafted answers · 250 credits / mo', 'AI summaries · clustering · auto-FAQ', 'AI-summarized website pages', 'Public website · no ads, no Dejavue branding'] },
+  { name: 'Pro', price: '€9.99', per: '/mo', tag: 'Connect your help site to Claude or ChatGPT.', bg: 'linear-gradient(180deg, rgba(79,70,229,0.2), rgba(27,29,51,0.6))', border: 'rgba(167,139,250,0.4)', pill: 'MOST POPULAR', pillStyle: 'background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#fff;', cta: 'Choose Pro', btnStyle: featBtn, feats: ['50 forum channels', '50 tracked text channels', '250,000 indexed messages', '2,500 AI credits / mo (≈3,000 drafts)', 'Your answers inside Claude & ChatGPT (MCP)', 'Everything in Plus'] },
+  { name: 'Max', price: '€24.99', per: '/mo', tag: 'Keep your whole archive, however large.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(45,212,191,0.3)', pill: 'UNLIMITED', pillStyle: 'background:linear-gradient(135deg,#2DD4BF,#5EEAD4); color:#052E28;', cta: 'Choose Max', btnStyle: ghostBtn, feats: ['Unlimited channels & archive', 'Unlimited AI-summarized website pages', '12,000 AI credits / mo', 'Priority support', 'Everything in Pro'] },
 ];
 
 // ---- SEO: title, description + JSON-LD structured data (marketing home) ----
@@ -69,7 +69,7 @@ const tiers = [
 // while staying truthful — Dejavue publishes solved threads to an opt-in public KB.
 const pageTitle = 'Dejavue | Discord Duplicate Question Bot & Knowledge Base';
 const pageDescription =
-  'Dejavue is a Discord bot that catches duplicate questions, answers them from solved threads to save moderator hours, and builds a searchable knowledge base.';
+  'Dejavue spots repeat questions in Discord and links to earlier answers. You can also publish solved threads as a searchable help site.';
 // One @graph so Google links the entities: Organization ← WebSite, and the
 // SoftwareApplication that describes the product itself. Prices mirror the tiers
 // above (Free €0 → Max €24.99); no ratings are claimed (none are real).
@@ -253,8 +253,8 @@ const structuredData = {
               <span style="width:6px; height:6px; border-radius:50%; background:#2DD4BF; box-shadow:0 0 0 4px rgba(45,212,191,0.18);"></span>
               A Discord bot for help &amp; Q&amp;A forums
             </div>
-            <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(34px,8vw,62px); line-height:1.02; letter-spacing:-0.038em; margin:24px 0 0;">Stop paying for the same answer twice.</h1>
-            <p style="font-size:clamp(16px,2.4vw,19px); line-height:1.55; color:#9AA0C3; margin:24px 0 0; max-width:540px;">Dejavue spots repeat questions in your Discord help forums as they&rsquo;re posted and replies with the answer your team already wrote. Moderator hours and support budget go to new problems instead.</p>
+            <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(34px,8vw,62px); line-height:1.02; letter-spacing:-0.038em; margin:24px 0 0;">Someone asked this last week.</h1>
+            <p style="font-size:clamp(16px,2.4vw,19px); line-height:1.55; color:#9AA0C3; margin:24px 0 0; max-width:540px;">Dejavue finds the Discord thread where you solved it. When someone asks again, even in different words, the bot replies with a link to that thread.</p>
             <div style="display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;">
               <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:15px 26px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />Add to Discord</a>
             </div>
@@ -276,12 +276,12 @@ const structuredData = {
           <PublicSiteDemo />
           <div>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#A78BFA; font-weight:500;">Your public website</div>
-            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5vw,38px); letter-spacing:-0.03em; margin:14px 0 0;">A free FAQ your users can search</h2>
-            <p style="font-size:16.5px; line-height:1.6; color:#9AA0C3; margin:18px 0 0;">Solved threads publish themselves to <span style="color:#C4B5FD; font-family:'JetBrains Mono',monospace; font-size:14px;">yourdomain.dejavue.app</span> (or your own domain), where your users and Google find them.</p>
+            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5vw,38px); letter-spacing:-0.03em; margin:14px 0 0;">Let people find the fix before they join</h2>
+            <p style="font-size:16.5px; line-height:1.6; color:#9AA0C3; margin:18px 0 0;">Choose which channels to publish. Their solved threads appear on <span style="color:#C4B5FD; font-family:'JetBrains Mono',monospace; font-size:14px;">yourdomain.dejavue.app</span> or your own domain.</p>
             <ul style="list-style:none; padding:0; margin:26px 0 0; display:flex; flex-direction:column; gap:13px;">
-              <li style="display:flex; gap:10px; font-size:15px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Builds and updates itself</li>
-              <li style="display:flex; gap:10px; font-size:15px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Every answer ranks on Google</li>
-              <li style="display:flex; gap:10px; font-size:15px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Private by default: opt-in, aliased usernames</li>
+              <li style="display:flex; gap:10px; font-size:15px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> New solutions appear automatically</li>
+              <li style="display:flex; gap:10px; font-size:15px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Google can index the answers</li>
+              <li style="display:flex; gap:10px; font-size:15px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Publishing is off by default. Public pages use aliases.</li>
             </ul>
             <SearchDemo />
           </div>
@@ -299,11 +299,11 @@ const structuredData = {
               <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(26px,4.5vw,34px); letter-spacing:-0.03em; line-height:1.16; margin:16px 0 0;">
                 Ask <span style="position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;">Claude</span><span class="model-rotate" data-model-rotator aria-hidden="true" style="white-space:nowrap;"><span data-model-headline>Fable 5</span><i class="model-caret" aria-hidden="true"></i></span>.<br />Get your community&rsquo;s answer.
               </h2>
-              <p style="font-size:16px; line-height:1.6; color:#CfCfE6; margin:14px 0 0; max-width:480px;">Pro and Max make your published answers searchable by the AI assistants your members already use. Ask about your product in Claude or ChatGPT, and instead of guessing, it answers with the fix your community already wrote.</p>
+              <p style="font-size:16px; line-height:1.6; color:#CfCfE6; margin:14px 0 0; max-width:480px;">On Pro and Max, members can connect an AI assistant to your public help site. When they ask a question, the assistant can search solved threads and link back to the original discussion.</p>
               <ul style="list-style:none; padding:0; margin:22px 0 0; display:flex; flex-direction:column; gap:11px;">
-                <li style="display:flex; gap:10px; font-size:14.5px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Works in Claude, ChatGPT, Cursor, and anywhere else your members ask</li>
-                <li style="display:flex; gap:10px; font-size:14.5px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Every answer cites the solved thread it came from</li>
-                <li style="display:flex; gap:10px; font-size:14.5px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> One link to connect, no code (it speaks MCP, for those who do)</li>
+                <li style="display:flex; gap:10px; font-size:14.5px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Works with MCP clients including Claude, ChatGPT and Cursor</li>
+                <li style="display:flex; gap:10px; font-size:14.5px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Search results include links to the source threads</li>
+                <li style="display:flex; gap:10px; font-size:14.5px; color:#DBDEE1;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span> Paste the MCP link to connect</li>
               </ul>
             </div>
             <AssistantDemo />
@@ -321,14 +321,14 @@ const structuredData = {
         <div style="max-width:1200px; margin:0 auto;">
           <div style="text-align:center; max-width:640px; margin:0 auto;">
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#A78BFA; font-weight:500;">Open source</div>
-            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5vw,38px); letter-spacing:-0.03em; margin:14px 0 0;">Don&rsquo;t trust us. Read the code.</h2>
-            <p style="font-size:16px; line-height:1.6; color:#9AA0C3; margin:16px 0 0;">Your community&rsquo;s questions are your data. Every line of Dejavue &mdash; the bot, the worker, the website &mdash; is public under the <strong style="color:#DBDEE1; font-weight:600;">AGPL-3.0</strong>, so you never have to take a privacy promise on faith.</p>
+            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5vw,38px); letter-spacing:-0.03em; margin:14px 0 0;">What happens to your Discord messages?</h2>
+            <p style="font-size:16px; line-height:1.6; color:#9AA0C3; margin:16px 0 0;">You can see how Dejavue stores messages and what it publishes. The full source code is on GitHub under the <strong style="color:#DBDEE1; font-weight:600;">AGPL-3.0</strong> licence.</p>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:40px;">
             <div style="background:rgba(27,29,51,0.55); border:1px solid rgba(244,245,255,0.1); border-radius:18px; padding:24px;">
               <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; letter-spacing:-0.01em;">Verifiable privacy</div>
-              <p style="font-size:14.5px; line-height:1.55; color:#9AA0C3; margin:10px 0 0;">No tracking cookies, no visitor profiles, no third-party fonts, and published answers show aliases instead of Discord names. Check any of it yourself.</p>
+              <p style="font-size:14.5px; line-height:1.55; color:#9AA0C3; margin:10px 0 0;">Public pages replace Discord names with aliases. We host the fonts ourselves and use neither tracking cookies nor visitor profiles.</p>
             </div>
             <div style="background:rgba(27,29,51,0.55); border:1px solid rgba(244,245,255,0.1); border-radius:18px; padding:24px;">
               <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; letter-spacing:-0.01em;">Host it yourself</div>
@@ -353,7 +353,7 @@ const structuredData = {
           <div style="text-align:center; max-width:600px; margin:0 auto;">
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#A78BFA; font-weight:500;">Pricing</div>
             <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5vw,40px); letter-spacing:-0.03em; margin:14px 0 0;">Per server, billed in Discord</h2>
-            <p style="font-size:16px; line-height:1.55; color:#9AA0C3; margin:14px 0 0;">Duplicate detection, search, nudges and analytics work on every plan, Free included. Paid plans add room to grow and AI credits: a taster on Plus, serious budgets on Pro &amp; Max.</p>
+            <p style="font-size:16px; line-height:1.55; color:#9AA0C3; margin:14px 0 0;">The free plan includes search and duplicate detection, along with reminders and analytics. Pick a paid plan if you need a bigger archive or want AI to draft replies.</p>
           </div>
           <div class="pricing-grid" style="margin-top:48px;">
             {tiers.map((t) => (
@@ -387,7 +387,7 @@ const structuredData = {
           <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:560px; height:360px; max-width:100%; background:radial-gradient(ellipse, rgba(124,58,237,0.22), rgba(10,11,20,0) 70%); pointer-events:none;"></div>
           <div style="position:relative;">
             <Echo tile="gradient" round={false} size={64} style="margin:0 auto; border-radius:16px; box-shadow:0 14px 36px rgba(124,58,237,0.4);" />
-            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,6vw,44px); letter-spacing:-0.03em; margin:26px 0 0; line-height:1.05;">Your time is valuable. Save it now.</h2>
+            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,6vw,44px); letter-spacing:-0.03em; margin:26px 0 0; line-height:1.05;">Which help channel gets the most repeats?</h2>
             <div style="display:flex; justify-content:center; margin-top:32px;">
               <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:16px 30px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />Add to Discord</a>
             </div>
