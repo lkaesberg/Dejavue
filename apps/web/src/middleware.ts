@@ -84,6 +84,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // Default off: the apex marketing site never carries ads, only tenant KBs can.
   context.locals.showAds = false;
 
+  // These public pages have no tenant data. The configured marketing host
+  // is reserved, so serving it should not depend on a domain lookup in Postgres.
+  const path = new URL(context.request.url).pathname;
+  if (baseDomain && host === baseDomain && ['/', '/sitemap.xml', '/robots.txt'].includes(path)) {
+    context.locals.slug = null;
+    return next();
+  }
+
   const db = getDb();
   // Subdomain ({slug}.dejavue.app) first, then a custom domain (help.acme.com).
   let guild = slug ? await getGuildBySlug(db, slug) : undefined;

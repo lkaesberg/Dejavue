@@ -48,7 +48,9 @@ const chips = mostAsked.slice(0, 4).map((t) => {
 const handle = channelHandle;
 
 // ---- Add-to-Discord install link + source (marketing; see lib/site.ts) ----
-const addUrl = addToDiscordUrl() ?? '#';
+const installUrl = addToDiscordUrl();
+const addUrl = installUrl ?? SUPPORT_URL;
+const installLabel = installUrl ? 'Add to Discord' : 'Get setup help';
 const repoUrl = REPO_URL;
 
 // ---- Marketing static content --------------------------------------------
@@ -58,10 +60,10 @@ const ghostBtn = 'background:rgba(244,245,255,0.06); border:1px solid rgba(244,2
 // AI usage is metered in AI credits: 1 credit = 1,000 model tokens (a drafted
 // answer ≈ 0.8 credits, a thread summary ≈ 3). Keep in sync with README + core.
 const tiers = [
-  { name: 'Free', price: '€0', per: '', tag: 'Search up to 2,500 messages.', bg: 'rgba(27,29,51,0.45)', border: 'rgba(244,245,255,0.08)', pill: '', pillStyle: '', cta: 'Add to Discord', btnStyle: ghostBtn, feats: ['3 forum channels', '3 tracked text channels', 'Semantic duplicate detection & search', 'Mark-solved + archive (2,500 messages)', 'Stale-question nudges · full analytics', 'Public website on your subdomain (shows one cookieless ad)'] },
-  { name: 'Plus', price: '€4.99', per: '/mo', tag: 'Get AI drafts and an ad-free help site.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(244,245,255,0.1)', pill: '', pillStyle: '', cta: 'Choose Plus', btnStyle: ghostBtn, feats: ['15 forum channels', '15 tracked text channels', '25,000 indexed messages', 'AI-drafted answers · 250 credits / mo', 'AI summaries · clustering · auto-FAQ', 'AI-summarized website pages', 'Public website · no ads, no Dejavue branding'] },
-  { name: 'Pro', price: '€9.99', per: '/mo', tag: 'Connect your help site to Claude or ChatGPT.', bg: 'linear-gradient(180deg, rgba(79,70,229,0.2), rgba(27,29,51,0.6))', border: 'rgba(167,139,250,0.4)', pill: 'MOST POPULAR', pillStyle: 'background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#fff;', cta: 'Choose Pro', btnStyle: featBtn, feats: ['50 forum channels', '50 tracked text channels', '250,000 indexed messages', '2,500 AI credits / mo (≈3,000 drafts)', 'Your answers inside Claude & ChatGPT (MCP)', 'Everything in Plus'] },
-  { name: 'Max', price: '€24.99', per: '/mo', tag: 'Keep your whole archive, however large.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(45,212,191,0.3)', pill: 'UNLIMITED', pillStyle: 'background:linear-gradient(135deg,#2DD4BF,#5EEAD4); color:#052E28;', cta: 'Choose Max', btnStyle: ghostBtn, feats: ['Unlimited channels & archive', 'Unlimited AI-summarized website pages', '12,000 AI credits / mo', 'Priority support', 'Everything in Pro'] },
+  { name: 'Free', price: '€0', per: '', tag: 'Search up to 2,500 messages.', bg: 'rgba(27,29,51,0.45)', border: 'rgba(244,245,255,0.08)', pill: '', pillStyle: '', btnStyle: ghostBtn, feats: ['3 forum channels', '3 tracked text channels', 'Semantic duplicate detection & search', 'Mark-solved + archive (2,500 messages)', 'Stale-question nudges · full analytics', 'Public website on your subdomain (shows one cookieless ad)'] },
+  { name: 'Plus', price: '€4.99', per: '/mo', tag: 'Get AI drafts and an ad-free help site.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(244,245,255,0.1)', pill: '', pillStyle: '', btnStyle: ghostBtn, feats: ['15 forum channels', '15 tracked text channels', '25,000 indexed messages', 'AI-drafted answers · 250 credits / mo', 'AI summaries · clustering · auto-FAQ', 'AI-summarized website pages', 'Public website · no ads, no Dejavue branding'] },
+  { name: 'Pro', price: '€9.99', per: '/mo', tag: 'Connect your help site to Claude or ChatGPT.', bg: 'linear-gradient(180deg, rgba(79,70,229,0.2), rgba(27,29,51,0.6))', border: 'rgba(167,139,250,0.4)', pill: 'MCP ACCESS', pillStyle: 'background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#fff;', btnStyle: featBtn, feats: ['50 forum channels', '50 tracked text channels', '250,000 indexed messages', '2,500 AI credits / mo (≈3,000 drafts)', 'Your answers inside Claude & ChatGPT (MCP)', 'Everything in Plus'] },
+  { name: 'Max', price: '€24.99', per: '/mo', tag: 'Keep your whole archive, however large.', bg: 'rgba(27,29,51,0.55)', border: 'rgba(45,212,191,0.3)', pill: 'UNLIMITED', pillStyle: 'background:linear-gradient(135deg,#2DD4BF,#5EEAD4); color:#052E28;', btnStyle: ghostBtn, feats: ['Unlimited channels & archive', 'Unlimited AI-summarized website pages', '12,000 AI credits / mo', 'Priority support', 'Everything in Pro'] },
 ];
 
 // ---- SEO: title, description + JSON-LD structured data (marketing home) ----
@@ -69,7 +71,7 @@ const tiers = [
 // while staying truthful — Dejavue publishes solved threads to an opt-in public KB.
 const pageTitle = 'Dejavue | Discord Duplicate Question Bot & Knowledge Base';
 const pageDescription =
-  'Dejavue spots repeat questions in Discord and links to earlier answers. You can also publish solved threads as a searchable help site.';
+  'Add Dejavue to a Discord forum to spot duplicate questions, link to solved threads and build a searchable knowledge base. Start free with one help channel.';
 // One @graph so Google links the entities: Organization ← WebSite, and the
 // SoftwareApplication that describes the product itself. Prices mirror the tiers
 // above (Free €0 → Max €24.99); no ratings are claimed (none are real).
@@ -238,7 +240,7 @@ const structuredData = {
             {/* Layout lives in .nav-icon-link, not inline: the mobile rule that hides
                 non-CTA nav links sets `display:none`, which an inline display would win against. */}
             <a class="nav-icon-link" href={repoUrl} rel="noopener" style="font-size:14px; color:#9AA0C3;"><GitHubIcon size={15} />Source</a>
-            <a class="cta" href={addUrl} style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#F4F5FF; background:linear-gradient(135deg,#4F46E5,#7C3AED); padding:10px 18px; border-radius:10px; box-shadow:0 6px 18px rgba(124,58,237,0.35);"><DiscordIcon size={17} />Add to Discord</a>
+            <a class="cta" href={addUrl} style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#F4F5FF; background:linear-gradient(135deg,#4F46E5,#7C3AED); padding:10px 18px; border-radius:10px; box-shadow:0 6px 18px rgba(124,58,237,0.35);"><DiscordIcon size={17} />{installLabel}</a>
           </div>
         </div>
       </nav>
@@ -256,11 +258,16 @@ const structuredData = {
             <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(34px,8vw,62px); line-height:1.02; letter-spacing:-0.038em; margin:24px 0 0;">Someone asked this last week.</h1>
             <p style="font-size:clamp(16px,2.4vw,19px); line-height:1.55; color:#9AA0C3; margin:24px 0 0; max-width:540px;">Dejavue finds the Discord thread where you solved it. When someone asks again, even in different words, the bot replies with a link to that thread.</p>
             <div style="display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;">
-              <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:15px 26px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />Add to Discord</a>
+              <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:15px 26px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />{installLabel}</a>
             </div>
-            <div style="display:flex; align-items:center; gap:22px; margin-top:30px; color:#6F7596; font-size:13px; flex-wrap:wrap;">
+            <details class="quick-setup" id="quick-setup">
+              <summary>Already installed? Connect your first forum</summary>
+              <p>As a server admin, run <code>/dejavue setup</code> and choose your help forum in the channel field. Dejavue checks its permissions and starts importing threads.</p>
+              <p>Open <code>/dejavue dashboard</code> to check indexing progress. Choose <strong>Create demo</strong> there to try it in an example forum.</p>
+            </details>
+            <div style="display:flex; align-items:center; gap:22px; margin-top:20px; color:#AEB4D4; font-size:13px; flex-wrap:wrap;">
               <span style="display:inline-flex; align-items:center; gap:7px;"><span style="color:#2DD4BF;">✓</span> Free tier, no card</span>
-              <span style="display:inline-flex; align-items:center; gap:7px;"><span style="color:#2DD4BF;">✓</span> Live in under a minute</span>
+              <span style="display:inline-flex; align-items:center; gap:7px;"><span style="color:#2DD4BF;">✓</span> Choose which channels to index</span>
               <a href="#open-source" style="display:inline-flex; align-items:center; gap:7px; color:#6F7596;"><span style="color:#2DD4BF;">✓</span> Open source</a>
             </div>
           </div>
@@ -353,7 +360,7 @@ const structuredData = {
           <div style="text-align:center; max-width:600px; margin:0 auto;">
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#A78BFA; font-weight:500;">Pricing</div>
             <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5vw,40px); letter-spacing:-0.03em; margin:14px 0 0;">Per server, billed in Discord</h2>
-            <p style="font-size:16px; line-height:1.55; color:#9AA0C3; margin:14px 0 0;">The free plan includes search and duplicate detection, along with reminders and analytics. Pick a paid plan if you need a bigger archive or want AI to draft replies.</p>
+            <p style="font-size:16px; line-height:1.55; color:#9AA0C3; margin:14px 0 0;">The free plan includes search and duplicate detection, along with reminders and analytics. Add the bot for free, then choose a plan in Discord if you need a larger archive or AI drafts.</p>
           </div>
           <div class="pricing-grid" style="margin-top:48px;">
             {tiers.map((t) => (
@@ -373,7 +380,7 @@ const structuredData = {
                     <li style="display:flex; gap:9px; font-size:13.5px; color:#DBDEE1; line-height:1.45;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span><span>{f}</span></li>
                   ))}
                 </ul>
-                <a href={addUrl} style={`display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; margin-top:22px; padding:12px; border-radius:11px; font-size:14px; font-weight:600; ${t.btnStyle}`}>{t.cta === 'Add to Discord' && <DiscordIcon size={17} />}{t.cta}</a>
+                <a href={addUrl} style={`display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; margin-top:22px; padding:12px; border-radius:11px; font-size:14px; font-weight:600; ${t.btnStyle}`}>{installUrl && <DiscordIcon size={17} />}{installLabel}</a>
               </div>
             ))}
           </div>
@@ -389,7 +396,7 @@ const structuredData = {
             <Echo tile="gradient" round={false} size={64} style="margin:0 auto; border-radius:16px; box-shadow:0 14px 36px rgba(124,58,237,0.4);" />
             <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,6vw,44px); letter-spacing:-0.03em; margin:26px 0 0; line-height:1.05;">Which help channel gets the most repeats?</h2>
             <div style="display:flex; justify-content:center; margin-top:32px;">
-              <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:16px 30px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />Add to Discord</a>
+              <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:16px 30px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />{installLabel}</a>
             </div>
           </div>
         </div>
@@ -416,6 +423,11 @@ const structuredData = {
 }
 
 <style>
+  .quick-setup { max-width: 34rem; margin-top: 16px; font-size: 15px; line-height: 1.55; color: #c4cae5; }
+  .quick-setup summary { padding: 11px 0; cursor: pointer; color: #e1dcff; font-weight: 600; }
+  .quick-setup summary:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
+  .quick-setup p { margin: 0 0 12px; }
+  .quick-setup code { color: #72e6d9; font-size: .94em; }
   /* Typewriter caret for the rotating model name in the AI-assistant callout.
      The type/delete loop lives in AssistantDemo.astro and toggles .is-morphing. */
   .model-caret {
