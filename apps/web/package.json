@@ -10,7 +10,7 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.4",
+    "@astrojs/node": "~11.1.15",
     "@dejavue/ai": "workspace:*",
     "@dejavue/core": "workspace:*",
     "@dejavue/db": "workspace:*",
