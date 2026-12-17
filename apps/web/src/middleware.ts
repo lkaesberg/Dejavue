@@ -4,6 +4,7 @@ import { getDb, getGuildByCustomDomain, getGuildBySlug, resolveGuildTier } from 
 import { clientIp } from './lib/clientIp';
 import { gateCookieName, gateHtml, gateToken, isUnlocked } from './lib/gate';
 import { takeAll } from './lib/rateLimit';
+import { slugOnBaseDomain } from './lib/tenantHost';
 
 /**
  * Passphrase attempts per minute on `POST /unlock`.
@@ -93,8 +94,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const db = getDb();
-  // Subdomain ({slug}.dejavue.app) first, then a custom domain (help.acme.com).
-  let guild = slug ? await getGuildBySlug(db, slug) : undefined;
+  // Subdomain ({slug}.dejavue.app) first, then a custom domain (help.acme.com). Only a
+  // host directly under the base domain is looked up by slug: the first label of a
+  // custom domain is not a slug (see tenantHost.ts).
+  const tenantSlug = slugOnBaseDomain(host, baseDomain);
+  let guild = tenantSlug ? await getGuildBySlug(db, tenantSlug) : undefined;
   if (!guild && host) guild = await getGuildByCustomDomain(db, host);
 
   if (guild) {
