@@ -160,7 +160,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
     });
   }
 
-  const origin = publicOrigin(request);
+  const origin = publicOrigin(request, locals);
   const messages = Array.isArray(body) ? body : [body];
   const responses: unknown[] = [];
 

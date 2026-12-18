@@ -1,0 +1,209 @@
+---
+// Guide aimed at the "discord forum channel(s)" cluster (~1,800 US searches a month across
+// "discord forum", "discord forum channel(s)", "forum channel discord", Keyword Planner
+// 2026-12). Discord facts are from Discord's Forum Channels FAQ; re-check them there
+// before editing (support.discord.com/hc/en-us/articles/6208479917079).
+import GuideLayout, { type Faq } from '../../layouts/GuideLayout.astro';
+
+if (Astro.locals.slug !== null || Astro.locals.tenant) return new Response('Not found', { status: 404 });
+
+const faqs: Faq[] = [
+  {
+    q: 'Do Discord forum channels need a Community server?',
+    a: 'Yes. Forum channels are only available on servers with Community turned on. Enable it under Server Settings → Enable Community; Discord asks for a rules channel, a verification level and the explicit-media filter before it switches on.',
+  },
+  {
+    q: 'How many tags can a Discord forum have?',
+    a: 'A forum can have up to 20 tags, and each post can carry up to 5 of them. You can require a tag on every new post and restrict individual tags so that only moderators can apply them.',
+  },
+  {
+    q: 'Can members mark a forum post as solved in Discord?',
+    a: 'Not natively. Discord has no solved state, so servers use a "solved" tag and close the post by hand. Bots such as Dejavue add a Mark as solved button that swaps the tag, saves the accepted answer and closes the post.',
+  },
+  {
+    q: 'What is the difference between a forum channel and threads in a text channel?',
+    a: 'In a text channel, threads hang off individual messages in one shared chat. In a forum channel there is no shared chat: every message starts a post with a title, tags and its own replies, and the channel shows the posts as a list that members can search and filter.',
+  },
+  {
+    q: 'Can Google index a Discord forum channel?',
+    a: 'No. Forum posts are only visible to members of the server who are signed in to Discord, so search engines never see them. To make answers findable on Google you have to publish them as web pages, which is what Dejavue’s opt-in help site does for solved posts.',
+  },
+];
+---
+
+<GuideLayout
+  title="Discord Forum Channels: How to Set Them Up for Support"
+  description="Set up a Discord forum channel for support: Community, post guidelines, tags, defaults, permissions and a solved workflow that stops repeat questions."
+  path="/guides/discord-forum-channels"
+  eyebrow="Guide · Forum channels"
+  heading="How to set up Discord forum channels for support"
+  lede="A forum channel turns a busy help chat into a list of questions, each with its own title, tags and replies. Here is how to set one up so questions get answered once and stay findable."
+  ctaPrefix="guide-forum"
+  ctaHeading="Stop answering the same forum post twice"
+  ctaText="Dejavue watches your forum channel, replies to repeat questions with the post where you already solved them, and adds a Mark as solved button that swaps your tags. The free plan covers three forum channels."
+  faqs={faqs}
+>
+  <nav class="guide-toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#what">What a forum channel is</a></li>
+      <li><a href="#create">Create the forum channel</a></li>
+      <li><a href="#guidelines">Write post guidelines</a></li>
+      <li><a href="#tags">Set up tags</a></li>
+      <li><a href="#settings">Pick the defaults</a></li>
+      <li><a href="#permissions">Permissions for helpers</a></li>
+      <li><a href="#solved">Run a solved workflow</a></li>
+      <li><a href="#repeats">Deal with repeat questions</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="what">What a Discord forum channel is</h2>
+  <p>
+    A forum channel has no shared chat. Every message someone sends starts a <strong>post</strong>: a titled
+    thread with its own replies. The channel itself shows those posts as a list (or a gallery), sorted by recent
+    activity, with tags and a search box on top.
+  </p>
+  <p>
+    That makes forums the natural home for questions. A question no longer scrolls away under the next ten
+    messages, each answer stays attached to the question it answers, and a member can scan titles before asking.
+    Typical uses are <code>#help</code>, <code>#support</code>, <code>#bug-reports</code> and
+    <code>#feature-requests</code>.
+  </p>
+
+  <h2 id="create">1. Create the forum channel</h2>
+  <ol>
+    <li>
+      <strong>Turn on Community.</strong> Forums are only available on Community servers. Open
+      <em>Server Settings → Enable Community</em> and follow the steps: Discord asks for a verification level, the
+      explicit-media filter, a rules channel and a channel for community updates.
+    </li>
+    <li>
+      <strong>Add the channel.</strong> Click the <em>+</em> next to a category, choose <strong>Forum</strong> as the
+      channel type and give it a name people will look for, such as <code>help</code>.
+    </li>
+    <li>
+      <strong>Decide who can see it.</strong> Leave it open to everyone for community support, or make it private
+      for a role (for example paying customers or beta testers).
+    </li>
+  </ol>
+
+  <h2 id="guidelines">2. Write post guidelines</h2>
+  <p>
+    Post guidelines appear at the top of the channel and in the form people see while writing a new post. Use them
+    to ask for the details a helper always needs, so the first reply can be an answer instead of a question:
+  </p>
+  <pre><code>Before posting, search the forum: most questions have been answered.
+
+Title: one line that says what goes wrong
+  ✓ "Login fails with error 403 after updating to 2.4"
+  ✕ "help pls"
+
+In the post:
+- what you tried, step by step
+- the full error message (as text, not a photo)
+- your version / platform
+
+When someone solves it, mark the answer so the next person finds it.</code></pre>
+  <p>
+    Good titles matter more than anything else here: Discord's forum search matches words in post titles, so a
+    vague title makes the answer impossible to find later.
+  </p>
+
+  <h2 id="tags">3. Set up tags</h2>
+  <p>
+    A forum can have up to <strong>20 tags</strong>, and each post can carry up to <strong>5</strong>. Members filter
+    the list by tag, so tags are your categories. Two kinds work well together:
+  </p>
+  <ul>
+    <li>
+      <strong>Topic tags</strong> that the author picks: <code>installation</code>, <code>billing</code>,
+      <code>api</code>, <code>mobile</code>. Turn on <em>Require people to tag their posts</em> so every post has at
+      least one.
+    </li>
+    <li>
+      <strong>Status tags</strong> that only moderators can apply: <code>solved</code>, <code>unsolved</code>,
+      <code>duplicate</code>. In each tag's settings, enable the option that only lets moderators apply it, so a
+      post can't be marked solved by accident.
+    </li>
+  </ul>
+  <p>Keep the list short. Eight to twelve topic tags are easier to pick from than twenty.</p>
+
+  <h2 id="settings">4. Pick the defaults</h2>
+  <p>In the channel's settings, a few defaults decide how the forum feels day to day:</p>
+  <ul>
+    <li><strong>Default sort order:</strong> <em>Recent activity</em> keeps active questions on top; <em>Creation time</em> works better for announcements-style forums.</li>
+    <li><strong>Default layout:</strong> <em>List view</em> for text questions, <em>Gallery view</em> when posts are mostly screenshots or artwork.</li>
+    <li><strong>Hide after inactivity:</strong> how long a quiet post stays in the list (1 hour, 24 hours, 3 days or 1 week). Hidden posts are still searchable; a week suits most help forums.</li>
+    <li><strong>Slowmode:</strong> separate limits for creating posts and for replying, useful when a launch floods the channel.</li>
+    <li><strong>Default reaction:</strong> an emoji shown on every post, often a ✅ or 👍 so members can say "same problem" without replying.</li>
+  </ul>
+
+  <h2 id="permissions">5. Permissions for helpers</h2>
+  <p>
+    In a forum, the <em>Send Messages</em> permission is shown as <strong>Create Posts</strong>, and
+    <em>Send Messages in Threads</em> as <strong>Send Messages in Posts</strong>. Give everyone both if anyone may
+    ask and answer. Give your helper role <strong>Manage Threads</strong>: it lets them edit tags, close, lock and
+    pin posts, which is all a support team needs without making them moderators.
+  </p>
+
+  <h2 id="solved">6. Run a solved workflow</h2>
+  <p>
+    Discord has no built-in "solved" state, so you have to agree on one. The common convention: when a reply fixes
+    the problem, the author or a helper swaps <code>unsolved</code> for <code>solved</code>, links or quotes the reply
+    that worked, and closes the post. Closed posts stay readable and searchable; a new reply reopens them.
+  </p>
+  <p>
+    Doing this by hand is where most forums slip: people forget to tag, the answer is buried halfway down the
+    thread, and a month later nobody can tell which posts were actually solved.
+  </p>
+  <figure>
+    <img
+      src="/media/carousel-2-mark-solved.png"
+      alt="A Discord forum post with Dejavue's Mark as solved button; the post is tagged solved and the accepted answer is saved."
+      width="3072"
+      height="1728"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>With Dejavue, a Mark as solved button (or right-click → Apps → Mark as Answer) saves the answer, swaps the tags and closes the post.</figcaption>
+  </figure>
+
+  <h2 id="repeats">7. Deal with repeat questions</h2>
+  <p>
+    Every successful help forum ends up with the same problem: the same five questions, asked again every week
+    in slightly different words. Pinned FAQ posts and "search first" rules help a little, but title search misses
+    a question that uses different words, and new members rarely search at all.
+  </p>
+  <p>
+    <a href="/">Dejavue</a> is a Discord bot built for exactly this. A few seconds after someone opens a post, it
+    compares the question with your solved posts by meaning, not only by words, and replies in the post with the
+    closest matches. If one of them answers it, a <strong>Use this answer &amp; close</strong> button marks the new
+    post solved and links it to the original. On Plus and above the reply also includes an AI-drafted answer
+    written from those solved posts.
+  </p>
+  <figure>
+    <img
+      src="/media/carousel-1-duplicate-detected.png"
+      alt="Dejavue replying to a new forum post with two earlier solved posts and their similarity scores."
+      width="3072"
+      height="1728"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>A repeat question gets the earlier answers within seconds.</figcaption>
+  </figure>
+  <div class="guide-note">
+    <p>
+      <strong>Bonus: let Google find your answers.</strong> Discord forums are invisible to search engines. If you
+      want people to find the fix before they even join, Dejavue can publish selected forums' solved posts as a
+      public help site on <code>yourname.dejavue.app</code> or your own domain. Publishing is off by default, and
+      members' names are replaced with aliases.
+    </p>
+  </div>
+
+  <h3>Set it up in two commands</h3>
+  <ol>
+    <li>Add Dejavue to your server, then run <code>/dejavue setup</code> and pick your forum channel.</li>
+    <li>Run <code>/dejavue rescan</code> to import the posts you already solved, so duplicate detection works from day one.</li>
+  </ol>
+</GuideLayout>

@@ -1,0 +1,129 @@
+---
+// Landing page for the "Discord support bot / AI support bot / help desk / FAQ" cluster
+// (US monthly searches, Keyword Planner 2026-12: discord support bot 140, discord help
+// desk 90, discord faq 70, help center discord 70, ai support bot 50, discord ai support
+// and faq bot variants 10–40). Product facts: README, pages/index.astro `tiers`,
+// docs/POSITIONING.md §3. Keep the plan details in sync with the pricing section.
+import GuideLayout, { type Faq } from '../layouts/GuideLayout.astro';
+
+if (Astro.locals.slug !== null || Astro.locals.tenant) return new Response('Not found', { status: 404 });
+
+const faqs: Faq[] = [
+  {
+    q: 'Is Dejavue a ChatGPT bot for Discord?',
+    a: 'No. It does not chat about anything a member asks. It looks for the solved threads in your own server that match a new question, links them, and on Plus and above drafts an answer from those threads. If nothing similar has been solved, it stays quiet and your helpers answer as usual.',
+  },
+  {
+    q: 'Does it work without AI?',
+    a: 'Yes. Duplicate detection, search, the mark-solved workflow, the archive and the public help site all work on the free plan without any generative AI. Only drafted answers, summaries, clustering and the auto-FAQ use AI credits.',
+  },
+  {
+    q: 'Is it a ticket bot?',
+    a: 'No. Ticket bots open a private channel between one member and your staff, so every answer is written for one person and then disappears. Dejavue works in public forum and text channels, so each answer is written once and found again by the next person with the same question. Many servers use both: tickets for account issues, a forum for everything else.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'The free plan covers three forum channels, three tracked text channels and up to 2,500 indexed messages, with semantic duplicate detection and a public help site. Plus (€4.99 a month per server) adds AI-drafted answers and removes ads and branding from the help site; Pro and Max raise the limits and add the MCP server. Plans are billed through Discord.',
+  },
+  {
+    q: 'Can I host it myself?',
+    a: 'Yes. Dejavue is open source under AGPL-3.0. One docker compose command runs the bot, the worker and the website on your own server with every feature unlocked, and embeddings can run locally on the CPU.',
+  },
+];
+---
+
+<GuideLayout
+  title="AI Support Bot for Discord That Answers From Solved Threads"
+  description="An AI support bot for Discord that answers repeat questions with your server's own solved threads, drafts replies from them and builds a help center."
+  path="/discord-ai-support-bot"
+  eyebrow="AI support bot"
+  heading="An AI support bot for Discord that only answers what your community already solved"
+  lede="Generic AI bots guess. Dejavue reads your solved threads, spots when someone asks the same thing again, and replies with the answer your helpers already gave, linked to the original discussion."
+  ctaPrefix="ai-support"
+  ctaHeading="Give your helpers their evenings back"
+  ctaText="Add Dejavue, point it at your help forum and import the history. Repeat questions start getting answered from the first day. The free plan needs no card."
+  faqs={faqs}
+>
+  <h2>Why a generic AI chatbot is the wrong support bot</h2>
+  <p>
+    Dropping a general-purpose chatbot into a support channel looks like a quick win. In practice it answers
+    questions about your product from what a language model happens to know, which is usually outdated or
+    invented. Members trust a confident wrong answer, your helpers have to correct it, and the bot never learns
+    from the correction.
+  </p>
+  <p>
+    The answers that are right already exist: they are in the threads your team and your most helpful members
+    solved last week, last month and last year. A support bot should start there.
+  </p>
+
+  <h2>How Dejavue answers support questions</h2>
+  <ol>
+    <li>
+      <strong>It learns from your solved threads.</strong> Point it at a help forum (or a regular text channel) and
+      import the history with <code>/dejavue rescan</code>. Every solved thread becomes searchable by meaning, so
+      "can't log in after the update" finds "403 error since version 2.4".
+    </li>
+    <li>
+      <strong>It catches the repeat.</strong> When a new forum post arrives, Dejavue compares it with what was solved
+      before and replies with up to three matching threads. On Plus and above, the reply also contains an
+      AI-drafted answer written from those threads, not from the open internet.
+    </li>
+    <li>
+      <strong>It closes the loop.</strong> If a match answers the question, <strong>Use this answer &amp; close</strong>
+      marks the post solved and links it to the original. If not, <strong>Not a duplicate</strong> dismisses the
+      suggestion and a helper takes over.
+    </li>
+    <li>
+      <strong>It keeps the archive clean.</strong> When someone solves a new question, a <strong>Mark as solved</strong>
+      button saves the accepted answer, swaps the solved and unsolved tags, and adds the thread to the archive for
+      next time.
+    </li>
+  </ol>
+  <figure>
+    <img
+      src="/media/carousel-4-ai-draft.png"
+      alt="Dejavue's reply to a new Discord post: matching solved threads and an AI-drafted answer based on them."
+      width="3072"
+      height="1728"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>On Plus and above, the duplicate reply includes a drafted answer built from the matched threads.</figcaption>
+  </figure>
+
+  <h2>A help desk and FAQ that write themselves</h2>
+  <p>
+    Because every solved thread is stored with its accepted answer, the support work your community already
+    does turns into a help desk without anyone writing documentation:
+  </p>
+  <ul>
+    <li><strong>Search inside Discord:</strong> <code>/dejavue search</code> finds earlier answers, and only the person searching sees the results.</li>
+    <li><strong>A public help center:</strong> publish selected channels as a website on <code>yourname.dejavue.app</code> or your own domain, so people (and Google) find the fix before they ask. Off by default; members appear under aliases.</li>
+    <li><strong>An auto-FAQ:</strong> on Plus and above, Dejavue groups recurring questions and keeps an FAQ of the most-asked ones, so you can see what your docs are missing.</li>
+    <li><strong>Stale-question nudges:</strong> unanswered posts ping a helper role after a delay you choose, on every plan.</li>
+    <li><strong>Answers in AI assistants:</strong> on Pro and Max, members can connect Claude, ChatGPT or Cursor to your help site through an <a href="/discord-mcp-server">MCP server</a>.</li>
+  </ul>
+
+  <h2>What it costs to run</h2>
+  <p>
+    Duplicate detection and search run on embeddings, which are cheap, so they are free on every plan. Generative
+    AI is metered in credits (1 credit is 1,000 model tokens; a drafted answer costs about 0.8 credits). Plus
+    includes 250 credits a month, Pro 2,500 and Max 12,000, and top-up packs never expire. See the
+    <a href="/#pricing">pricing</a> for the full comparison.
+  </p>
+
+  <h2>Who uses a Discord support bot like this</h2>
+  <ul>
+    <li><strong>Developer tools and SaaS products</strong> whose Discord is the support channel, where staff answer the same setup errors every week.</li>
+    <li><strong>Open-source projects</strong> where maintainers answer for free and every repeat costs an evening.</li>
+    <li><strong>Game studios and mod communities</strong> with crash reports and "how do I…" posts at volume.</li>
+  </ul>
+
+  <h2>Privacy, by default</h2>
+  <p>
+    Dejavue only reads the channels you set up. Publishing anything on the web is off until an admin turns it on,
+    public pages never show Discord names, and any member can opt out of having their messages archived with
+    <code>/dejavue privacy</code>. The code is open source, so you can check all of this, or host the whole thing
+    yourself.
+  </p>
+</GuideLayout>

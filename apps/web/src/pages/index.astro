@@ -13,6 +13,7 @@ import SearchDemo from '../components/SearchDemo.astro';
 import Base from '../layouts/Base.astro';
 import { channelPath, threadPath } from '../lib/slug';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { APP_DIRECTORY_URL, GUIDES } from '../lib/marketing';
 import { addToDiscordUrl, REPO_URL, SUPPORT_URL } from '../lib/site';
 import { brandOf, channelDot, channelHandle, channelKind } from '../lib/theme';
 import { jsonForScript } from '../lib/jsonScript';
@@ -22,7 +23,7 @@ const { tenant, slug } = Astro.locals;
 const notFound = slug !== null && tenant === null;
 if (notFound) Astro.response.status = 404;
 
-const origin = publicOrigin(Astro.request);
+const origin = publicOrigin(Astro.request, Astro.locals);
 
 // ---- Tenant KB home data -------------------------------------------------
 let threads: Thread[] = [];
@@ -46,6 +47,21 @@ const chips = mostAsked.slice(0, 4).map((t) => {
   return { label: words, q: t.title };
 });
 const handle = channelHandle;
+// Search snippet + site-name signal for the tenant home. The channel names say what the
+// community is about, which "<brand> Knowledge Base" alone does not.
+const topChannels = categories.slice(0, 3).map((c) => c.name);
+const kbDescription =
+  threads.length > 0
+    ? `${threads.length} solved questions from the ${brand} Discord community${topChannels.length ? `, in ${topChannels.join(', ')}` : ''}. Search the answers.`
+    : `Search ${brand}'s solved answers, kept up to date by the community.`;
+const kbStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${brand} Help Center`,
+  url: `${origin}/`,
+  description: kbDescription,
+  inLanguage: 'en',
+};
 
 // ---- Add-to-Discord install link + source (marketing; see lib/site.ts) ----
 const installUrl = addToDiscordUrl();
@@ -87,6 +103,9 @@ const structuredData = {
       url: `${origin}/`,
       logo: `${origin}/media/app-icon-2048.png`,
       description: pageDescription,
+      // Profiles that are verifiably this product: they tell Google the brand is a
+      // Discord bot, not "déjà vu" (the brand query's main confusion in Search Console).
+      sameAs: [repoUrl, APP_DIRECTORY_URL],
     },
     {
       '@type': 'WebSite',
@@ -100,6 +119,9 @@ const structuredData = {
       '@type': 'SoftwareApplication',
       '@id': `${origin}/#software`,
       name: 'Dejavue',
+      alternateName: 'Dejavue Discord bot',
+      sameAs: [APP_DIRECTORY_URL, repoUrl],
+      image: `${origin}/media/carousel-1-duplicate-detected.png`,
       url: `${origin}/`,
       description: pageDescription,
       applicationCategory: 'BusinessApplication',
@@ -133,10 +155,11 @@ const structuredData = {
   tenant ? (
     <Base
       title={`${brand} Knowledge Base`}
-      description={`Search ${brand}'s solved answers, kept up to date by the community.`}
+      description={kbDescription}
       canonical={`${origin}/`}
       embedTagline={`Updated daily · ${threads.length} answers indexed`}
     >
+      <script type="application/ld+json" is:inline set:html={jsonForScript(kbStructuredData)} slot="head" />
       <KbNav />
 
       {/* hero + search */}
@@ -406,6 +429,17 @@ const structuredData = {
 
       {/* ===== FOOTER ===== */}
       <footer style="border-top:1px solid rgba(244,245,255,0.07); padding:40px clamp(16px,4vw,32px);">
+        <nav aria-label="Guides" style="max-width:1200px; margin:0 auto 32px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#6F7596; font-weight:500;">Guides</div>
+          <ul style="list-style:none; padding:0; margin:14px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px 28px;">
+            {GUIDES.map((g) => (
+              <li>
+                <a href={g.path} style="font-size:14px; font-weight:500; color:#DBDEE1;">{g.title}</a>
+                <div style="font-size:13px; color:#6F7596; margin-top:3px; line-height:1.45;">{g.blurb}</div>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div style="max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:10px;">
             <Echo tile="none" bubbleFill="#F4F5FF" checkFill="#2DD4BF" showEcho={false} size={22} />

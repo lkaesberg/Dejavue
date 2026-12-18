@@ -14,8 +14,11 @@ const robots = (body: string) =>
 const DISALLOW = 'Disallow: /search\nDisallow: /api/\nDisallow: /px/\n';
 
 export const GET: APIRoute = ({ locals, request }) => {
-  const origin = publicOrigin(request);
-  // Live tenant KB → invite crawlers and point them at the sitemap.
+  const origin = publicOrigin(request, locals);
+  // Private (passphrase-gated) KB → keep every crawler out. middleware.ts lets this one
+  // file past the gate so crawlers get a real answer instead of the gate page.
+  if (locals.tenant && locals.cfg?.kbPassphraseHash) return robots('User-agent: *\nDisallow: /\n');
+  // Live public tenant KB → invite crawlers and point them at the sitemap.
   if (locals.tenant) return robots(`User-agent: *\nAllow: /\n${DISALLOW}Sitemap: ${origin}/sitemap.xml\n`);
   // Apex marketing site (no subdomain) → should be indexed; point crawlers at
   // the marketing sitemap so they discover the landing + legal pages.

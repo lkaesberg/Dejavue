@@ -17,12 +17,13 @@ import { renderDiscordMarkdown, resolveMentions } from '../../../lib/discordText
 import { channelPath, extractThreadId, threadPath } from '../../../lib/slug';
 import { brandOf, channelHandle, channelKind } from '../../../lib/theme';
 import { publicOrigin } from '../../../lib/origin';
+import { threadMetaDescription, threadStructuredData } from '../../../lib/threadSeo';
 
 const { tenant, cfg, tier } = Astro.locals;
 // The route is /c/{channel-slug}/{title-slug}-{snowflake}. Only the trailing
 // id is the lookup key — both slugs are cosmetic and self-heal via redirect.
 const threadId = extractThreadId(Astro.params.thread ?? '');
-const origin = publicOrigin(Astro.request);
+const origin = publicOrigin(Astro.request, Astro.locals);
 const limits = tierLimits(tier);
 
 let thread: Thread | undefined;
@@ -77,7 +78,6 @@ const brand = brandOf(cfg, tenant?.slug ?? undefined);
 const summaryPending = !!(thread && tenant && !summary && hasContent && limits.generative);
 const showSummaryCard = limits.generative && (!!summary || summaryPending);
 const isSolved = thread?.status === 'solved';
-const bestAnswer = acceptedAnswer || summary || (thread?.questionBody ?? '');
 const discordUrl =
   thread && tenant ? `https://discord.com/channels/${tenant.guildId}/${thread.threadId}` : '#';
 
@@ -115,27 +115,29 @@ const fmtDate = (d: Date | string | null | undefined): string =>
 const fmtBytes = (n: number | undefined): string =>
   !n ? '' : n < 1024 ? `${n} B` : n < 1048576 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
 
+const pageUrl = thread ? `${origin}${threadPath(thread)}` : '';
 const jsonLd = thread
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'QAPage',
-      mainEntity: {
-        '@type': 'Question',
-        name: thread.title,
-        text: clean(thread.questionBody || thread.title),
-        answerCount: bestAnswer ? 1 : 0,
-        ...(bestAnswer ? { acceptedAnswer: { '@type': 'Answer', text: clean(bestAnswer) } } : {}),
-      },
-    }
+  ? threadStructuredData({
+      thread,
+      pageUrl,
+      homeUrl: `${origin}/`,
+      homeName: `${brand} Help Center`,
+      channel: channelName ? { name: channelName, url: `${origin}${channelPath(thread)}` } : null,
+      aliasOf,
+      clean,
+    })
   : null;
+const metaDescription = thread
+  ? threadMetaDescription(clean(thread.questionBody || thread.title), clean(acceptedAnswer || summary))
+  : '';
 ---
 
 {
   thread ? (
     <Base
       title={`${thread.title} | ${brand}`}
-      description={clean(thread.questionBody || thread.title).slice(0, 160)}
-      canonical={`${origin}${threadPath(thread)}`}
+      description={metaDescription}
+      canonical={pageUrl}
       ogType="article"
       embedTagline={`${isSolved ? '✓ Solved' : 'Answer'}${channelName ? ` in ${channelHandle(channelName)}` : ''}`}
       embedButtons={[
@@ -201,7 +203,7 @@ const jsonLd = thread
 
             {/* accepted answer */}
             {acceptedAnswer && (
-              <div style="margin-top:22px; border:1px solid var(--ansborder); background:var(--ansbg); border-radius:var(--rad); padding:22px 24px;">
+              <div id="answer" style="margin-top:22px; border:1px solid var(--ansborder); background:var(--ansbg); border-radius:var(--rad); padding:22px 24px;">
                 <div style="display:flex; align-items:center; gap:9px;">
                   <span style="display:inline-flex; align-items:center; justify-content:center; width:23px; height:23px; border-radius:50%; background:var(--solvedfg); color:#fff; font-size:13px; font-weight:700;">✓</span>
                   <span style="font-family:var(--headfont); font-weight:600; font-size:14px; color:var(--solvedfg);">Accepted answer</span>
@@ -229,7 +231,7 @@ const jsonLd = thread
                     const atts = m.attachments ?? [];
                     const filterText = [clean(m.content), ...atts.map((a) => a.name)].join(' ').toLowerCase();
                     return (
-                      <div class="kb-msg" data-msg={filterText} style="display:flex; gap:13px;">
+                      <div class="kb-msg" id={m.id ? `m-${m.id}` : undefined} data-msg={filterText} style="display:flex; gap:13px;">
                         <div style={`width:34px; height:34px; border-radius:50%; background:${avatarOf(m.authorId).bg}; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:600;`}>{avatarOf(m.authorId).initial}</div>
                         <div style="flex:1; min-width:0;">
                           <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">

@@ -1,0 +1,219 @@
+---
+// Shell for the marketing site's guides and landing pages (lib/marketing.ts GUIDES):
+// nav, title block, article body, a closing invite, links to the other guides, footer.
+// Apex only: on a tenant knowledge base (subdomain or custom domain) these paths 404,
+// so no tenant site ever carries Dejavue's marketing copy.
+import Echo from '../components/Echo.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
+import InviteButton from '../components/InviteButton.astro';
+import { jsonForScript } from '../lib/jsonScript';
+import { APP_DIRECTORY_URL, GUIDES } from '../lib/marketing';
+import { publicOrigin } from '../lib/origin';
+import { REPO_URL, SUPPORT_URL } from '../lib/site';
+import SiteLayout from './SiteLayout.astro';
+
+export interface Faq {
+  q: string;
+  /** Plain text: it is shown as is and copied into the FAQPage markup. */
+  a: string;
+}
+
+interface Props {
+  /** The `<title>`; keep it under ~60 characters. */
+  title: string;
+  description: string;
+  /** Must equal the page's entry in GUIDES. */
+  path: string;
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  /** Analytics prefix for this page's invite buttons, e.g. "guide-forum". */
+  ctaPrefix: string;
+  /** Closing call to action. */
+  ctaHeading: string;
+  ctaText: string;
+  faqs?: Faq[];
+}
+const { title, description, path, eyebrow, heading, lede, ctaPrefix, ctaHeading, ctaText, faqs = [] } = Astro.props;
+const origin = publicOrigin(Astro.request, Astro.locals);
+const guide = GUIDES.find((g) => g.path === path);
+const updated = guide?.updated ?? '2026-12-18';
+const updatedLabel = new Date(`${updated}T12:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const url = `${origin}${path}`;
+const others = GUIDES.filter((g) => g.path !== path);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: heading,
+      description,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: 'en',
+      dateModified: updated,
+      image: `${origin}/media/og-card.png`,
+      author: { '@type': 'Organization', name: 'Dejavue', url: `${origin}/` },
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${origin}/#organization`,
+        name: 'Dejavue',
+        url: `${origin}/`,
+        logo: `${origin}/media/app-icon-2048.png`,
+        sameAs: [REPO_URL, APP_DIRECTORY_URL],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Dejavue', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: guide?.title ?? heading, item: url },
+      ],
+    },
+    ...(faqs.length > 0
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<SiteLayout title={title} description={description} canonical={url}>
+  <script type="application/ld+json" is:inline set:html={jsonForScript(structuredData)} slot="head" />
+
+  <nav style="position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(10,11,20,0.78); border-bottom:1px solid rgba(244,245,255,0.07);">
+    <div style="max-width:1120px; margin:0 auto; padding:12px clamp(16px,4vw,32px); display:flex; align-items:center; justify-content:space-between; gap:16px;">
+      <a href="/" style="display:flex; align-items:center; gap:11px; color:#F4F5FF;">
+        <Echo tile="none" bubbleFill="#F4F5FF" checkFill="#2DD4BF" echoFill="#A78BFA" echoOpacity={0.6} size={30} />
+        <span style="font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:20px; letter-spacing:-0.04em;">dejavue</span>
+      </a>
+      <div class="site-nav-links" style="gap:24px;">
+        <a href="/#pricing" style="font-size:14px; color:#9AA0C3;">Pricing</a>
+        <a class="nav-icon-link" data-cta="github" data-cta-at={`${ctaPrefix}-nav`} href={REPO_URL} rel="noopener" style="font-size:14px; color:#9AA0C3;"><GitHubIcon size={15} />Source</a>
+        <InviteButton at={`${ctaPrefix}-nav`} size="md" class="cta" />
+      </div>
+    </div>
+  </nav>
+
+  <header style="position:relative; padding:clamp(44px,7vw,76px) clamp(16px,4vw,32px) clamp(24px,4vw,36px); overflow:hidden;">
+    <div style="position:absolute; top:-200px; right:-120px; width:620px; height:620px; border-radius:50%; background:radial-gradient(circle, rgba(124,58,237,0.24), rgba(10,11,20,0) 68%); pointer-events:none;"></div>
+    <div style="position:relative; max-width:760px; margin:0 auto;">
+      <ol class="guide-crumbs" aria-label="Breadcrumb">
+        <li><a href="/">Dejavue</a></li>
+        <li aria-current="page">{eyebrow}</li>
+      </ol>
+      <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(32px,5.6vw,50px); line-height:1.06; letter-spacing:-0.035em; margin:18px 0 0;">{heading}</h1>
+      <p style="font-size:clamp(16.5px,2.1vw,19px); line-height:1.6; color:#AEB4D4; margin:20px 0 0;">{lede}</p>
+      <div style="display:flex; align-items:center; gap:18px; margin-top:28px; flex-wrap:wrap;">
+        <InviteButton at={`${ctaPrefix}-hero`} />
+        <span style="font-size:13px; color:#6F7596;">Free plan · no card · <time datetime={updated}>Updated {updatedLabel}</time></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-body" style="max-width:760px; margin:0 auto; padding:clamp(12px,3vw,24px) clamp(16px,4vw,32px) clamp(40px,6vw,64px);">
+    <slot />
+
+    {
+      faqs.length > 0 && (
+        <section aria-labelledby="faq">
+          <h2 id="faq">Questions people ask</h2>
+          {faqs.map((f) => (
+            <details class="guide-faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      )
+    }
+
+    <section class="guide-cta">
+      <h2 style="margin-top:0;">{ctaHeading}</h2>
+      <p>{ctaText}</p>
+      <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:22px;">
+        <InviteButton at={`${ctaPrefix}-final`} />
+        <a href="/" style="font-size:14.5px; color:#C4B5FD;">See how it works &rarr;</a>
+      </div>
+    </section>
+
+    <nav aria-label="More guides" style="margin-top:48px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#6F7596;">More guides</div>
+      <ul style="list-style:none; padding:0; margin:14px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+        {others.map((g) => (
+          <li style="border:1px solid rgba(244,245,255,0.09); border-radius:14px; padding:15px 17px; background:rgba(27,29,51,0.45);">
+            <a href={g.path} style="font-size:14.5px; font-weight:600; color:#F4F5FF;">{g.title}</a>
+            <div style="font-size:13px; color:#9AA0C3; margin-top:5px; line-height:1.45;">{g.blurb}</div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+
+  <footer style="border-top:1px solid rgba(244,245,255,0.07); padding:34px clamp(16px,4vw,32px);">
+    <div style="max-width:1120px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+      <a href="/" style="display:flex; align-items:center; gap:10px; color:#F4F5FF;">
+        <Echo tile="none" bubbleFill="#F4F5FF" checkFill="#2DD4BF" showEcho={false} size={20} />
+        <span style="font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:15px; letter-spacing:-0.03em;">dejavue</span>
+      </a>
+      <div style="display:flex; gap:22px; font-size:13px; flex-wrap:wrap;">
+        <a data-cta="github" data-cta-at={`${ctaPrefix}-footer`} href={REPO_URL} rel="noopener" style="color:#9AA0C3;">Source (AGPL-3.0)</a>
+        <a data-cta="support" data-cta-at={`${ctaPrefix}-footer`} href={SUPPORT_URL} rel="noopener" style="color:#9AA0C3;">Support server</a>
+        <a href="/terms" style="color:#9AA0C3;">Terms</a>
+        <a href="/privacy" style="color:#9AA0C3;">Privacy</a>
+        <a href="/imprint" style="color:#9AA0C3;">Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <style is:global>
+    .guide-crumbs { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; }
+    .guide-crumbs a { color: #6f7596; }
+    .guide-crumbs li + li::before { content: '/'; margin-right: 8px; color: #3b3f5c; }
+    .guide-body h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(23px, 3.2vw, 29px); letter-spacing: -0.025em; line-height: 1.2; color: #f4f5ff; margin: 52px 0 0; scroll-margin-top: 80px; }
+    .guide-body h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18.5px; letter-spacing: -0.015em; color: #f4f5ff; margin: 30px 0 0; scroll-margin-top: 80px; }
+    .guide-body p, .guide-body li { font-size: 16.5px; line-height: 1.72; color: #b9bedb; }
+    .guide-body p { margin: 14px 0 0; }
+    .guide-body ul, .guide-body ol:not(.guide-crumbs) { margin: 14px 0 0; padding-left: 24px; }
+    .guide-body li { margin: 8px 0 0; }
+    .guide-body li::marker { color: #7c6fe0; }
+    .guide-body strong { color: #eef0ff; font-weight: 600; }
+    .guide-body a { color: #c4b5fd; }
+    .guide-body a:hover { text-decoration: underline; }
+    .guide-body code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; color: #72e6d9; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.16); border-radius: 6px; padding: 1px 6px; }
+    .guide-body pre { margin: 16px 0 0; padding: 16px 18px; border-radius: 12px; background: #11131f; border: 1px solid rgba(244, 245, 255, 0.1); overflow-x: auto; }
+    .guide-body pre code { background: none; border: none; padding: 0; font-size: 13.5px; line-height: 1.6; color: #dbdee1; }
+    .guide-body figure { margin: 28px 0 0; }
+    .guide-body figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(244, 245, 255, 0.1); }
+    .guide-body figcaption { font-size: 13.5px; color: #6f7596; margin-top: 10px; line-height: 1.5; }
+    .guide-body .guide-note { margin: 22px 0 0; padding: 16px 20px; border-left: 3px solid #2dd4bf; background: rgba(45, 212, 191, 0.06); border-radius: 0 12px 12px 0; }
+    .guide-body .guide-note p { margin: 0; font-size: 15.5px; }
+    .guide-body .guide-toc { margin: 8px 0 0; padding: 18px 22px; border: 1px solid rgba(244, 245, 255, 0.09); border-radius: 14px; background: rgba(27, 29, 51, 0.45); }
+    .guide-body .guide-toc ol { margin: 8px 0 0; }
+    .guide-body .guide-toc li { font-size: 15px; margin: 5px 0 0; }
+    .guide-body .guide-table { width: 100%; border-collapse: collapse; margin: 20px 0 0; font-size: 14.5px; }
+    .guide-body .guide-table-wrap { overflow-x: auto; }
+    .guide-body .guide-table th, .guide-body .guide-table td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid rgba(244, 245, 255, 0.08); color: #b9bedb; line-height: 1.5; }
+    .guide-body .guide-table th { color: #f4f5ff; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; }
+    .guide-body .guide-table td:first-child { color: #dbdee1; font-weight: 500; }
+    .guide-faq { border-bottom: 1px solid rgba(244, 245, 255, 0.08); padding: 4px 0; }
+    .guide-faq summary { cursor: pointer; padding: 14px 0; font-size: 16.5px; font-weight: 600; color: #eef0ff; }
+    .guide-faq summary:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
+    .guide-faq p { margin: 0 0 16px; }
+    .guide-cta { margin-top: 56px; padding: clamp(24px, 4vw, 36px); border-radius: 20px; border: 1px solid rgba(167, 139, 250, 0.24); background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(124, 58, 237, 0.08)); }
+  </style>
+</SiteLayout>

@@ -20,7 +20,7 @@ import { publicOrigin } from '../../lib/origin';
 const { tenant, cfg, tier } = Astro.locals;
 const param = Astro.params.channel ?? '';
 const url = new URL(Astro.request.url);
-const origin = publicOrigin(Astro.request);
+const origin = publicOrigin(Astro.request, Astro.locals);
 const labelParam = url.searchParams.get('label') ?? undefined;
 
 let all: Thread[] = [];
@@ -137,7 +137,7 @@ const fmtBytes = (n: number | undefined): string =>
   found ? (
     <Base
       title={`${channelName} | ${brandOf(cfg, tenant?.slug ?? undefined)} Knowledge Base`}
-      description={`${threads.length} solved answers in ${channelName}.`}
+      description={`${threads.length} solved ${threads.length === 1 ? 'question' : 'questions'} from ${channelName} in the ${brandOf(cfg, tenant?.slug ?? undefined)} Discord${threads[0] ? `, like “${threads[0].title.slice(0, 70)}”` : ''}.`}
       canonical={`${origin}${canonicalPath}`}
       embedTagline={`${channelHandle(channelName)} · ${kind.label}`}
       embedButtons={[
