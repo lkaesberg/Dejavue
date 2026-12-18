@@ -228,7 +228,10 @@ Published knowledge bases additionally count **page traffic** in the visitor's b
 (`components/KbAnalytics.astro`), in PostHog's cookieless mode: no cookie, no local
 storage, no persistent visitor id, no person profile, autocapture and session replay both
 off. Visitors are counted by a hash PostHog computes server-side that rotates daily. The
-apex marketing site is not instrumented at all. Because this runs client-side,
+apex marketing site uses the same cookieless setup (`components/SiteAnalytics.astro`) for
+page views and clicks on its `data-cta` buttons (e.g. `cta_clicked` with
+`cta=discord-invite`), with query strings cut from every URL; its requests go to `/px` on
+the site's own origin, which the middleware relays to PostHog. Because this runs client-side,
 `POSTHOG_API_KEY` is rendered into the page — correct for a PostHog *project* key
 (`phc_…`), which is public by design; never put a personal key (`phx_…`) there.
 

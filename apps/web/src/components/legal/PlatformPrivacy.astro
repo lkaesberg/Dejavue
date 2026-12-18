@@ -4,17 +4,18 @@
 // is the authoritative statement for all processing performed by the platform.
 // Keep this in sync with what the code actually does — it documents: server logs,
 // the private-KB unlock cookie, Discord sync + aliasing, OpenRouter AI calls,
-// Discord Premium Apps entitlements, and the MCP endpoint. Nothing else.
+// Discord Premium Apps entitlements, the MCP endpoint, and the cookieless PostHog
+// analytics on this site and the KBs (SiteAnalytics.astro, KbAnalytics.astro). Nothing else.
 import SiteLegal from '../../layouts/SiteLegal.astro';
 ---
 
 <SiteLegal
   title="Privacy Policy | dejavue"
-  description="How dejavue processes personal data: no accounts, no tracking, aliased authors, and AI processing explained."
+  description="How dejavue processes personal data: no accounts, no tracking cookies, aliased authors, and AI processing explained."
   heading="Privacy Policy"
   sub="How dejavue handles personal data on this website, in the Discord bot, and on the hosted knowledge bases. Auf Anfrage stellen wir diese Datenschutzerklärung gern auch auf Deutsch bereit."
   active="privacy"
-  updated="1 November 2026"
+  updated="18 December 2026"
 >
   <h2>1. Controller</h2>
   <p>
@@ -35,7 +36,7 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
   <ul>
     <li>There are <strong>no user accounts</strong> on this website or on the knowledge bases.</li>
     <li>We set <strong>no cookies for analytics or advertising</strong> — none at all — and we do not profile visitors or track you across sites.</li>
-    <li>Knowledge bases measure <strong>page traffic without cookies</strong>. Visitor counts are produced by a privacy-preserving hash calculated on our analytics provider's servers, which changes daily and cannot be used to recognise you later or elsewhere. No profile is ever created.</li>
+    <li>This website and the knowledge bases measure <strong>page traffic without cookies</strong>. Visitor counts are produced by a privacy-preserving hash calculated on our analytics provider's servers, which changes daily and cannot be used to recognise you later or elsewhere. No profile is ever created.</li>
     <li>To operate and bill the service we also record <strong>aggregate operational metrics per Discord server</strong> — for example how many threads a server has indexed, or how much AI budget it has used. These are never tied to a person and never include message content.</li>
     <li>Knowledge bases on the <strong>free plan show one ad</strong> from a privacy-first network that sets no cookies and does not profile readers. Because loading it discloses your IP address to that provider, <strong>we ask first</strong> and load nothing unless you agree. Declining is one click and is remembered on your device.</li>
     <li>Fonts, scripts and all other assets are <strong>self-hosted</strong>. Apart from our analytics provider, and the ad network if you have allowed it, viewing a page sends no requests to third parties — and never to Google.</li>
@@ -61,6 +62,15 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
     secure, functional service). Log data is kept short-term for these purposes and is then deleted or anonymized;
     it is not merged with other data or used to profile visitors. Our servers are operated on infrastructure rented
     from a hosting provider that processes this data on our behalf under an Art. 28 GDPR data-processing agreement.
+  </p>
+  <p>
+    <strong>Website analytics.</strong> To see which pages lead visitors to add the bot, dejavue.app counts page
+    views and clicks on its main buttons (such as “Add to Discord”) with PostHog, hosted in the EU (Frankfurt), in
+    cookieless mode: no cookies, nothing stored on your device, and no profile. PostHog tells visits apart only by
+    an anonymous hash it computes from your IP address and browser, which changes every day, so it cannot
+    recognise you later or on other sites. Page addresses are sent without query strings, and the requests pass
+    through our own server (<code>dejavue.app/px</code>) on their way to PostHog. The legal basis is Art. 6(1)(f)
+    GDPR (legitimate interest in knowing how our website is used); you can object at any time (section 12).
   </p>
 
   <h2>4. Cookies</h2>
@@ -156,6 +166,7 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
   <p>We share personal data only with the following categories of recipients, and only as far as necessary:</p>
   <ul>
     <li>our <strong>hosting provider</strong> (infrastructure, as processor under Art. 28 GDPR),</li>
+    <li><strong>PostHog</strong> (cookieless page-traffic analytics on its EU cloud, as processor — sections 2 and 3),</li>
     <li><strong>OpenRouter, Inc.</strong> (AI processing, only when AI features are used — section 6),</li>
     <li><strong>Discord Inc.</strong> (as the platform the bot operates on — independent controller).</li>
   </ul>
@@ -206,7 +217,7 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
   <h2>14. Security and changes</h2>
   <p>
     All pages are served over TLS (HTTPS is mandatory on this domain). Data minimization is built into the product:
-    author identities are aliased before publication, and no visitor accounts or tracking exist. We will update
+    author identities are aliased before publication, and no visitor accounts or tracking cookies exist. We will update
     this policy when the service changes and always show the current version with its date on this page.
   </p>
 </SiteLegal>

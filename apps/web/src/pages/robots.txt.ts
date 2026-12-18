@@ -8,9 +8,10 @@ const robots = (body: string) =>
  * Thread + channel pages are the SEO value and stay crawlable. `/search` and `/api/`
  * are not: every KB search embeds the query, and `/api/summary/*.stream` enqueues a
  * (credit-metered) summary, so letting crawlers walk them turns bot traffic into
- * embedding + inference spend for no indexing benefit.
+ * embedding + inference spend for no indexing benefit. `/px/` is the analytics relay
+ * (lib/posthogProxy.ts): nothing there is a page.
  */
-const DISALLOW = 'Disallow: /search\nDisallow: /api/\n';
+const DISALLOW = 'Disallow: /search\nDisallow: /api/\nDisallow: /px/\n';
 
 export const GET: APIRoute = ({ locals, request }) => {
   const origin = publicOrigin(request);

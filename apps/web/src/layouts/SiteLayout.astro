@@ -13,6 +13,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
+import SiteAnalytics from '../components/SiteAnalytics.astro';
 import { buildComponentEmbed } from '../lib/discordEmbed';
 import { jsonForScript } from '../lib/jsonScript';
 import { addToDiscordUrl, REPO_URL, SUPPORT_URL } from '../lib/site';
@@ -138,5 +139,7 @@ const discordEmbed = jsonForScript(
   </head>
   <body class="site-theme">
     <slot />
+    {/* Cookieless page views and button clicks; renders nothing without POSTHOG_API_KEY. */}
+    <SiteAnalytics />
   </body>
 </html>

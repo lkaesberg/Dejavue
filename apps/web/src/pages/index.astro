@@ -51,6 +51,8 @@ const handle = channelHandle;
 const installUrl = addToDiscordUrl();
 const addUrl = installUrl ?? SUPPORT_URL;
 const installLabel = installUrl ? 'Add to Discord' : 'Get setup help';
+// Analytics label for the same buttons (SiteAnalytics.astro sends it as `cta`).
+const addCta = installUrl ? 'discord-invite' : 'support';
 const repoUrl = REPO_URL;
 
 // ---- Marketing static content --------------------------------------------
@@ -236,11 +238,11 @@ const structuredData = {
             <a href="#kb" style="font-size:14px; color:#9AA0C3;">Knowledge Base</a>
             <a href="#mcp" style="font-size:14px; color:#9AA0C3;">MCP</a>
             <a href="#pricing" style="font-size:14px; color:#9AA0C3;">Pricing</a>
-            <a href={SUPPORT_URL} rel="noopener" style="font-size:14px; color:#9AA0C3;">Support</a>
+            <a data-cta="support" data-cta-at="nav" href={SUPPORT_URL} rel="noopener" style="font-size:14px; color:#9AA0C3;">Support</a>
             {/* Layout lives in .nav-icon-link, not inline: the mobile rule that hides
                 non-CTA nav links sets `display:none`, which an inline display would win against. */}
-            <a class="nav-icon-link" href={repoUrl} rel="noopener" style="font-size:14px; color:#9AA0C3;"><GitHubIcon size={15} />Source</a>
-            <a class="cta" href={addUrl} style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#F4F5FF; background:linear-gradient(135deg,#4F46E5,#7C3AED); padding:10px 18px; border-radius:10px; box-shadow:0 6px 18px rgba(124,58,237,0.35);"><DiscordIcon size={17} />{installLabel}</a>
+            <a class="nav-icon-link" data-cta="github" data-cta-at="nav" href={repoUrl} rel="noopener" style="font-size:14px; color:#9AA0C3;"><GitHubIcon size={15} />Source</a>
+            <a class="cta" data-cta={addCta} data-cta-at="nav" href={addUrl} style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#F4F5FF; background:linear-gradient(135deg,#4F46E5,#7C3AED); padding:10px 18px; border-radius:10px; box-shadow:0 6px 18px rgba(124,58,237,0.35);"><DiscordIcon size={17} />{installLabel}</a>
           </div>
         </div>
       </nav>
@@ -258,7 +260,7 @@ const structuredData = {
             <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(34px,8vw,62px); line-height:1.02; letter-spacing:-0.038em; margin:24px 0 0;">Someone asked this last week.</h1>
             <p style="font-size:clamp(16px,2.4vw,19px); line-height:1.55; color:#9AA0C3; margin:24px 0 0; max-width:540px;">Dejavue finds the Discord thread where you solved it. When someone asks again, even in different words, the bot replies with a link to that thread.</p>
             <div style="display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;">
-              <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:15px 26px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />{installLabel}</a>
+              <a data-cta={addCta} data-cta-at="hero" href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:15px 26px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />{installLabel}</a>
             </div>
             <details class="quick-setup" id="quick-setup">
               <summary>Already installed? Connect your first forum</summary>
@@ -348,8 +350,8 @@ const structuredData = {
           </div>
 
           <div style="display:flex; justify-content:center; gap:14px; margin-top:32px; flex-wrap:wrap;">
-            <a href={repoUrl} rel="noopener" style="display:inline-flex; align-items:center; gap:9px; background:rgba(244,245,255,0.06); border:1px solid rgba(244,245,255,0.16); color:#F4F5FF; font-size:15px; font-weight:600; padding:14px 24px; border-radius:12px;"><GitHubIcon size={18} />View on GitHub</a>
-            <a href={`${repoUrl}#-self-hosting`} rel="noopener" style="display:inline-flex; align-items:center; gap:9px; color:#9AA0C3; font-size:15px; font-weight:500; padding:14px 8px;">Self-hosting guide &rarr;</a>
+            <a data-cta="github" data-cta-at="open-source" href={repoUrl} rel="noopener" style="display:inline-flex; align-items:center; gap:9px; background:rgba(244,245,255,0.06); border:1px solid rgba(244,245,255,0.16); color:#F4F5FF; font-size:15px; font-weight:600; padding:14px 24px; border-radius:12px;"><GitHubIcon size={18} />View on GitHub</a>
+            <a data-cta="self-hosting" data-cta-at="open-source" href={`${repoUrl}#-self-hosting`} rel="noopener" style="display:inline-flex; align-items:center; gap:9px; color:#9AA0C3; font-size:15px; font-weight:500; padding:14px 8px;">Self-hosting guide &rarr;</a>
           </div>
         </div>
       </section>
@@ -380,7 +382,7 @@ const structuredData = {
                     <li style="display:flex; gap:9px; font-size:13.5px; color:#DBDEE1; line-height:1.45;"><span style="color:#2DD4BF; flex-shrink:0;">✓</span><span>{f}</span></li>
                   ))}
                 </ul>
-                <a href={addUrl} style={`display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; margin-top:22px; padding:12px; border-radius:11px; font-size:14px; font-weight:600; ${t.btnStyle}`}>{installUrl && <DiscordIcon size={17} />}{installLabel}</a>
+                <a data-cta={addCta} data-cta-at={`pricing-${t.name.toLowerCase()}`} href={addUrl} style={`display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; margin-top:22px; padding:12px; border-radius:11px; font-size:14px; font-weight:600; ${t.btnStyle}`}>{installUrl && <DiscordIcon size={17} />}{installLabel}</a>
               </div>
             ))}
           </div>
@@ -396,7 +398,7 @@ const structuredData = {
             <Echo tile="gradient" round={false} size={64} style="margin:0 auto; border-radius:16px; box-shadow:0 14px 36px rgba(124,58,237,0.4);" />
             <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,6vw,44px); letter-spacing:-0.03em; margin:26px 0 0; line-height:1.05;">Which help channel gets the most repeats?</h2>
             <div style="display:flex; justify-content:center; margin-top:32px;">
-              <a href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:16px 30px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />{installLabel}</a>
+              <a data-cta={addCta} data-cta-at="final" href={addUrl} style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-size:15px; font-weight:600; padding:16px 30px; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.4);"><DiscordIcon />{installLabel}</a>
             </div>
           </div>
         </div>
@@ -410,8 +412,8 @@ const structuredData = {
             <span style="font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:16px; letter-spacing:-0.03em;">dejavue</span>
           </div>
           <div style="display:flex; gap:24px; font-size:13px; color:#9AA0C3; flex-wrap:wrap; align-items:center;">
-            <a href={repoUrl} rel="noopener" style="display:inline-flex; align-items:center; gap:7px; color:#9AA0C3;"><GitHubIcon size={14} />Source (AGPL-3.0)</a>
-            <a href={SUPPORT_URL} rel="noopener" style="color:#9AA0C3;">Support server</a>
+            <a data-cta="github" data-cta-at="footer" href={repoUrl} rel="noopener" style="display:inline-flex; align-items:center; gap:7px; color:#9AA0C3;"><GitHubIcon size={14} />Source (AGPL-3.0)</a>
+            <a data-cta="support" data-cta-at="footer" href={SUPPORT_URL} rel="noopener" style="color:#9AA0C3;">Support server</a>
             <a href="/terms" style="color:#9AA0C3;">Terms of Service</a>
             <a href="/privacy" style="color:#9AA0C3;">Privacy Policy</a>
             <a href="/imprint" style="color:#9AA0C3;">Impressum</a>
