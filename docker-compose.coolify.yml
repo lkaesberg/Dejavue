@@ -40,8 +40,8 @@ x-env: &env
   # EMBEDDING_BASE_URL / EMBEDDING_API_KEY here as well — they must be absent
   # rather than empty, so they are not listed with a "" fallback.
   # Product analytics (optional). Unset → nothing is sent anywhere. Feeds BOTH the
-  # server-side bot/worker events and the cookieless page-traffic counter on tenant
-  # knowledge bases, which runs in the visitor's browser — so this value ends up in the
+  # server-side bot/worker events and the cookieless page-traffic counters on tenant
+  # knowledge bases and the marketing site, which run in the visitor's browser — so this value ends up in the
   # page HTML. Use a PostHog *project* key (phc_...), never a personal key (phx_...).
   POSTHOG_API_KEY: ${POSTHOG_API_KEY:-}
   POSTHOG_HOST: ${POSTHOG_HOST:-https://eu.posthog.com}

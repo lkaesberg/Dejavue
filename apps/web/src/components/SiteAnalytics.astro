@@ -1,0 +1,119 @@
+---
+/**
+ * Marketing-site analytics (dejavue.app), in PostHog's cookieless mode — the sibling of
+ * KbAnalytics.astro, which counts traffic on tenant knowledge bases. Rendered only by
+ * SiteLayout, so it never runs on a tenant KB.
+ *
+ * Why this runs without a consent banner (privacy policy, "Website analytics"):
+ *  - `cookieless_mode: 'always'`: no cookies, no local or session storage, no persistent
+ *    visitor id. PostHog counts visitors with a hash it computes on its own servers from
+ *    IP address and browser, rotated daily. Events are DROPPED unless "cookieless server
+ *    hash mode" is enabled on the PostHog project; the client flag alone is not enough.
+ *  - `person_profiles: 'never'`: no person profile can be built, even by accident.
+ *  - No autocapture, replay, heatmaps, surveys, flags or exception capture. Only pageviews,
+ *    page leaves and clicks on elements marked `data-cta` are sent.
+ *  - Query string and fragment are cut from every URL property before sending. UTM
+ *    parameters are read by the SDK first, so campaigns still attribute.
+ *  - posthog-js is bundled from npm and `disable_external_dependency_loading` stops it
+ *    fetching its extension bundles. Requests go to /px on our own origin, relayed to
+ *    PostHog EU by the middleware (lib/posthogProxy.ts), so content blockers that list
+ *    *.posthog.com don't erase the numbers.
+ *
+ * Same POSTHOG_API_KEY as the bot, worker and KB analytics (a public phc_ project token),
+ * read at request time; unset → nothing is rendered and nothing is sent. Config is handed
+ * over on a data-attribute for the same reason as in KbAnalytics: an inline script could
+ * not resolve the bundled `posthog-js` import.
+ */
+import { getEnv } from '@dejavue/core';
+import { POSTHOG_PROXY_PREFIX } from '../lib/posthogProxy';
+
+const key = getEnv().POSTHOG_API_KEY?.trim();
+const active = !!key && !key.includes('REPLACE');
+---
+
+{active && <div id="site-analytics-cfg" hidden data-key={key} data-host={POSTHOG_PROXY_PREFIX} />}
+
+{
+  active && (
+    <script>
+      import posthog, { type CaptureResult } from 'posthog-js';
+
+      /** The address without query string or fragment. */
+      const stripUrl = (value: unknown): unknown => {
+        if (typeof value !== 'string') return value;
+        try {
+          const url = new URL(value);
+          return `${url.origin}${url.pathname}`;
+        } catch {
+          return value;
+        }
+      };
+
+      /** Every URL-bearing property: $current_url, $referrer and their $initial_/$entry_ copies. */
+      const URL_PROP = /(?:^|_)(?:current_url|referrer)$/;
+
+      const scrub = (event: CaptureResult | null): CaptureResult | null => {
+        if (!event) return event;
+        for (const name of Object.keys(event.properties)) {
+          if (URL_PROP.test(name)) event.properties[name] = stripUrl(event.properties[name]);
+        }
+        return event;
+      };
+
+      const cfg = document.getElementById('site-analytics-cfg');
+      if (cfg?.dataset.key) {
+        posthog.init(cfg.dataset.key, {
+          api_host: cfg.dataset.host,
+          ui_host: 'https://eu.posthog.com',
+          defaults: '2026-06-25',
+          // No cookies, no device storage, no persistent id — see the component header.
+          cookieless_mode: 'always',
+          person_profiles: 'never',
+          capture_pageview: 'history_change',
+          capture_pageleave: true,
+          autocapture: false,
+          rageclick: false,
+          capture_dead_clicks: false,
+          capture_heatmaps: false,
+          capture_exceptions: false,
+          capture_performance: false,
+          disable_session_recording: true,
+          disable_surveys: true,
+          disable_product_tours: true,
+          disable_conversations: true,
+          advanced_disable_flags: true,
+          disable_external_dependency_loading: true,
+          before_send: scrub,
+          // Registered before the SDK's first pageview, so it carries them too. `platform`
+          // and `dev_build` match the other sites' super properties, so one test-account
+          // filter covers all of them; a local `pnpm start` counts as a dev build.
+          loaded: (ph) =>
+            ph.register({
+              platform: 'web',
+              site: 'marketing',
+              dev_build: import.meta.env.DEV || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),
+            }),
+        });
+
+        // One delegated listener instead of handlers on every button. Capture phase, so it
+        // runs before a link navigates away; sendBeacon survives the unload (the invite
+        // link leaves the site for Discord). `cta_at` says which of a page's buttons it was.
+        document.addEventListener(
+          'click',
+          (event) => {
+            const target =
+              event.target instanceof Element ? event.target.closest<HTMLElement>('[data-cta]') : null;
+            const cta = target?.dataset.cta;
+            if (!cta) return;
+            posthog.capture(
+              'cta_clicked',
+              { cta, ...(target.dataset.ctaAt && { cta_at: target.dataset.ctaAt }) },
+              { transport: 'sendBeacon', send_instantly: true },
+            );
+          },
+          { capture: true },
+        );
+      }
+    </script>
+  )
+}

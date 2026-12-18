@@ -3,6 +3,7 @@ import { defineMiddleware } from 'astro:middleware';
 import { getDb, getGuildByCustomDomain, getGuildBySlug, resolveGuildTier } from '@dejavue/db';
 import { clientIp } from './lib/clientIp';
 import { gateCookieName, gateHtml, gateToken, isUnlocked } from './lib/gate';
+import { POSTHOG_PROXY_PREFIX, proxyToPosthog } from './lib/posthogProxy';
 import { takeAll } from './lib/rateLimit';
 import { slugOnBaseDomain } from './lib/tenantHost';
 
@@ -74,6 +75,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
     url.hostname = baseDomain;
     url.port = '';
     return context.redirect(url.href, 301);
+  }
+
+  // Marketing-site analytics relay (lib/posthogProxy.ts). Answered before any DB lookup,
+  // like /health: every pageview and click would otherwise cost a tenant query. Apex only,
+  // because only the marketing layout sends here; tenant KBs talk to PostHog directly.
+  const pathname = new URL(context.request.url).pathname;
+  if (baseDomain && host === baseDomain && pathname.startsWith(`${POSTHOG_PROXY_PREFIX}/`)) {
+    const env = getEnv();
+    if (!env.POSTHOG_API_KEY) return new Response('Not found', { status: 404 });
+    return proxyToPosthog(context.request, context.clientAddress, env.POSTHOG_HOST);
   }
 
   const slug = extractSubdomain(rawHost);

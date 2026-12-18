@@ -29,7 +29,7 @@ import { getEnv } from '@dejavue/core';
 
 const env = getEnv();
 const { tenant, tier, showAds } = Astro.locals;
-// Tenant KBs only. The apex marketing site is not instrumented.
+// Tenant KBs only. The apex marketing site has its own counter (SiteAnalytics.astro).
 const active = !!tenant && !!env.POSTHOG_API_KEY;
 ---
 
