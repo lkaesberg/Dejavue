@@ -27,7 +27,7 @@ interface Props {
   embedTitle?: string;
 }
 const { title, description, canonical, embedTitle } = Astro.props;
-const origin = publicOrigin(Astro.request);
+const origin = publicOrigin(Astro.request, Astro.locals);
 // OG/Twitter require absolute image URLs. The card (self-hosted, no external
 // CDN) is the shared social card for every marketing page — designed like a
 // thumbnail: the promise in display type plus the duplicate→solved story, so it

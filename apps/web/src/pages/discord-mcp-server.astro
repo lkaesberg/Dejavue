@@ -1,0 +1,134 @@
+---
+// Landing page for "discord mcp" (~1,000 US searches a month) and "discord mcp server"
+// (~260), Keyword Planner 2026-12. Most of those searchers want an MCP server that drives
+// the Discord API; this page says so up front and explains the different thing Dejavue
+// offers. Facts: pages/mcp.ts (tool, transport, auth), pages/connect.astro (client
+// configs), packages/core tier limits (mcp on Pro and Max).
+import GuideLayout, { type Faq } from '../layouts/GuideLayout.astro';
+
+if (Astro.locals.slug !== null || Astro.locals.tenant) return new Response('Not found', { status: 404 });
+
+const faqs: Faq[] = [
+  {
+    q: 'Can Dejavue’s MCP server send or read Discord messages?',
+    a: 'No. It only searches the solved answers your server has published to its Dejavue help site. It cannot read channels, send messages or act as your bot. For that you need an MCP server that uses the Discord API with a bot token.',
+  },
+  {
+    q: 'Which AI clients work with it?',
+    a: 'Any client that supports remote MCP servers over Streamable HTTP: Claude Code, Cursor, VS Code with GitHub Copilot agent mode and Windsurf connect directly; Claude Desktop connects through the mcp-remote bridge. ChatGPT can use it where your plan allows custom MCP connectors.',
+  },
+  {
+    q: 'Does it need an API key?',
+    a: 'Not for a public help site: the endpoint is open, rate limited, and only returns what is already published on the web. If the help site is private, AI clients send the site’s passphrase as a Bearer token.',
+  },
+  {
+    q: 'Which plan includes the MCP server?',
+    a: 'Pro and Max. Every server on those plans with a published help site gets its own endpoint at https://<your-site>/mcp. Self-hosted installs have it too.',
+  },
+];
+---
+
+<GuideLayout
+  title="Discord MCP Server: Search Your Server's Solved Answers"
+  description="Connect Claude, ChatGPT or Cursor to your Discord community's solved questions. Dejavue's MCP server searches published answers and links the source threads."
+  path="/discord-mcp-server"
+  eyebrow="MCP server"
+  heading="A Discord MCP server for your community’s solved answers"
+  lede="Let Claude, ChatGPT, Cursor and other AI assistants answer from the questions your Discord already solved, with a link to every source. One URL, no bot token."
+  ctaPrefix="mcp"
+  ctaHeading="Put your community’s answers inside your AI tools"
+  ctaText="Add Dejavue, publish your help forum as a help site, and on Pro or Max your members get an MCP link they can paste into their AI client."
+  faqs={faqs}
+>
+  <h2>Two different things are called a "Discord MCP server"</h2>
+  <p>
+    MCP (Model Context Protocol) lets an AI assistant call tools on a server. When people search for a Discord MCP
+    server, they usually mean one of two things:
+  </p>
+  <ul>
+    <li>
+      <strong>A Discord API bridge.</strong> Open-source projects that log in with a bot token and let an AI read
+      channels and send messages. Useful for automating a server, but the model gets live access to your chat, you
+      run it yourself, and you look after the token.
+    </li>
+    <li>
+      <strong>A knowledge server.</strong> A read-only search over answers your community has already worked out.
+      The AI gets the solution and a link to the discussion, nothing else. This is what Dejavue provides.
+    </li>
+  </ul>
+  <p>
+    If you want an assistant to post in your server, use the first kind. If you want your members' assistants to
+    know the answers that live in your help forum, read on.
+  </p>
+
+  <h2>What Dejavue’s MCP server does</h2>
+  <p>
+    Dejavue is a Discord bot that archives solved threads from your help channels and, if you opt in, publishes
+    them as a help site. On the Pro and Max plans that site also serves an MCP endpoint:
+  </p>
+  <pre><code>https://yourname.dejavue.app/mcp     (or https://help.yourdomain.com/mcp)
+
+tool: search_knowledge_base(query: string, limit?: number)
+  → the most relevant solved questions, each with its answer,
+    its channel, a match score and a link to its help page</code></pre>
+  <p>
+    The search is semantic, so a question phrased differently from the original still finds it. Answers come
+    from the accepted reply or, on paid plans, from an AI summary of the thread. Results carry no author
+    names, and each help page links on to the original Discord thread.
+  </p>
+  <figure>
+    <img
+      src="/media/carousel-5-public-kb.png"
+      alt="A Dejavue help site built from a Discord server's solved threads, the same content the MCP server searches."
+      width="3072"
+      height="1728"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>The MCP server searches the same solved answers your public help site shows.</figcaption>
+  </figure>
+
+  <h2>Connect it to your AI client</h2>
+  <p>
+    The endpoint speaks Streamable HTTP, so most clients need only the URL. Every help site has a
+    <code>/connect</code> page with these snippets filled in for that server.
+  </p>
+  <h3>Claude Code</h3>
+  <pre><code>claude mcp add --transport http yourname-kb https://yourname.dejavue.app/mcp</code></pre>
+  <h3>Cursor (~/.cursor/mcp.json)</h3>
+  <pre><code>{`{
+  "mcpServers": {
+    "yourname-kb": {
+      "url": "https://yourname.dejavue.app/mcp"
+    }
+  }
+}`}</code></pre>
+  <h3>Claude Desktop (claude_desktop_config.json)</h3>
+  <pre><code>{`{
+  "mcpServers": {
+    "yourname-kb": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://yourname.dejavue.app/mcp"]
+    }
+  }
+}`}</code></pre>
+  <p>
+    VS Code (Copilot agent mode) and Windsurf take the same URL in their MCP settings. For a private, passphrase
+    protected help site, add an <code>Authorization: Bearer &lt;passphrase&gt;</code> header.
+  </p>
+
+  <h2>Why this beats pasting Discord threads into a chat</h2>
+  <ul>
+    <li><strong>Only solved, published answers.</strong> No half-finished threads, no off-topic chat, nothing a server hasn't chosen to publish.</li>
+    <li><strong>Sources you can check.</strong> Every result links to its help page, which shows the full discussion.</li>
+    <li><strong>Always current.</strong> When a helper marks a new thread solved, it becomes searchable from your AI client shortly after.</li>
+    <li><strong>Private by design.</strong> Results name no authors, and the help pages show speakers only as "Original poster" and "Helper 1".</li>
+  </ul>
+
+  <h2>Who it is for</h2>
+  <p>
+    Developer-tool, API and open-source communities get the most from it: their members already work in Cursor,
+    Claude Code or VS Code, and the fix for the error in front of them is often sitting in a solved thread in your
+    Discord. With the MCP server, their assistant finds it without them leaving the editor.
+  </p>
+</GuideLayout>

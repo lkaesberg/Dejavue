@@ -1,0 +1,29 @@
+---
+// The Add-to-Discord button for marketing pages. `at` is the analytics position
+// (SiteAnalytics.astro sends `data-cta` + `data-cta-at` on click), so give every button
+// on the site its own value.
+import { addToDiscordUrl, SUPPORT_URL } from '../lib/site';
+import DiscordIcon from './DiscordIcon.astro';
+
+interface Props {
+  at: string;
+  label?: string;
+  size?: 'md' | 'lg';
+  /** `cta` keeps it visible in the marketing nav on phones (SiteLayout's nav rule). */
+  class?: string;
+}
+const { at, label, size = 'lg', class: className } = Astro.props;
+const installUrl = addToDiscordUrl();
+const href = installUrl ?? SUPPORT_URL;
+const cta = installUrl ? 'discord-invite' : 'support';
+const text = installUrl ? (label ?? 'Add to Discord') : 'Get setup help';
+const pad = size === 'lg' ? 'padding:15px 26px; font-size:15px;' : 'padding:10px 18px; font-size:14px;';
+---
+
+<a
+  class={className}
+  data-cta={cta}
+  data-cta-at={at}
+  href={href}
+  style={`display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#4F46E5,#7C3AED); color:#F4F5FF; font-weight:600; border-radius:12px; box-shadow:0 12px 30px rgba(124,58,237,0.35); ${pad}`}
+><DiscordIcon size={size === 'lg' ? 20 : 17} />{text}</a>

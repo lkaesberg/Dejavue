@@ -1,0 +1,139 @@
+---
+// Comparison page for "discord vs discourse" / "discourse vs discord" (~210 US searches a
+// month each, Keyword Planner 2026-12) plus "discourse alternative" (~50). Comparative
+// content (§6 UWG): keep statements about Discourse objective and general (no prices,
+// which change), and link the sources a reader can check.
+import GuideLayout, { type Faq } from '../layouts/GuideLayout.astro';
+
+if (Astro.locals.slug !== null || Astro.locals.tenant) return new Response('Not found', { status: 404 });
+
+const faqs: Faq[] = [
+  {
+    q: 'Is Discourse better than Discord for support?',
+    a: 'For answers that need to stay findable for years, a forum like Discourse is better: topics are public web pages that search engines index, and an accepted answer can be marked. For fast back-and-forth and a community that already lives on Discord, Discord is better. Many teams use Discord for conversation and publish the answers somewhere searchable.',
+  },
+  {
+    q: 'Can Google index Discord?',
+    a: 'No. Discord messages, including forum channel posts, are only visible to signed-in members of a server, so search engines can’t crawl them. Discourse topics in public categories are ordinary web pages that Google can index.',
+  },
+  {
+    q: 'Can I use Discord and Discourse together?',
+    a: 'Yes, and many open-source projects do: chat on Discord, long-form questions on a Discourse forum. The cost is two places to watch and members who don’t know where to ask. An alternative is to keep everything on Discord and publish solved threads as a website, which is what Dejavue does.',
+  },
+  {
+    q: 'Is Discourse free?',
+    a: 'Discourse is open-source software you can host yourself for the cost of a server. Discourse, the company, also sells hosted plans. Discord is free for communities, with optional paid features for members.',
+  },
+];
+---
+
+<GuideLayout
+  title="Discord vs Discourse for Community Support"
+  description="Discord or Discourse for community support? A plain comparison of chat and forum: search, solved answers, Google indexing, moderation and hosting."
+  path="/discord-vs-discourse"
+  eyebrow="Comparison"
+  heading="Discord vs Discourse for community support"
+  lede="Discord is where your community talks. Discourse is where answers stay findable. Here is what each does well for support, where each falls short, and how to get the benefits of both without running two communities."
+  ctaPrefix="vs-discourse"
+  ctaHeading="Keep Discord. Get the forum’s searchable answers."
+  ctaText="Dejavue turns your Discord help channels into a searchable archive and, if you want, a public help site Google can index. No migration, no second community to moderate."
+  faqs={faqs}
+>
+  <h2>The short answer</h2>
+  <ul>
+    <li><strong>Pick Discord</strong> if your members already use it, most questions are quick, and you value the speed and warmth of chat.</li>
+    <li><strong>Pick Discourse</strong> if answers need to last for years, you want them found on Google, and your community writes longer, considered posts.</li>
+    <li><strong>Want both?</strong> Keep support on Discord and publish the solved threads as web pages. That is the gap Dejavue fills.</li>
+  </ul>
+
+  <h2>Side by side</h2>
+  <div class="guide-table-wrap">
+    <table class="guide-table">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">Discord</th><th scope="col">Discourse</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Format</td><td>Real-time chat, plus forum channels where each question is a titled post</td><td>Threaded forum: categories, topics and replies</td></tr>
+        <tr><td>Found on Google</td><td>No: content is visible only to signed-in server members</td><td>Yes, for public categories: every topic is a web page</td></tr>
+        <tr><td>Searching old answers</td><td>Server-wide keyword search; forum search matches post titles</td><td>Full-text search across all topics</td></tr>
+        <tr><td>Marking the answer</td><td>Not built in: tags and closing posts by hand, or a bot</td><td>Accepted answers via the official Solved plugin</td></tr>
+        <tr><td>Getting started for members</td><td>Most already have an account and the app</td><td>A new sign-up per forum, unless you connect single sign-on</td></tr>
+        <tr><td>Notifications</td><td>Instant push on desktop and mobile</td><td>Email digests and notifications, browser push</td></tr>
+        <tr><td>Moderation</td><td>Roles, permissions, AutoMod, many moderation bots</td><td>Trust levels that grow with participation, flags, moderator tools</td></tr>
+        <tr><td>Hosting</td><td>Hosted by Discord, free for communities</td><td>Open source (GPL-2.0): host it yourself, or buy hosting from Discourse</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where Discord wins</h2>
+  <p>
+    <strong>Speed and presence.</strong> Someone asks, a helper sees the push notification, the problem is solved
+    in five minutes. That immediacy is why communities form on Discord in the first place, and it is hard to
+    reproduce on a forum.
+  </p>
+  <p>
+    <strong>No new account.</strong> Your members are already there. Every extra sign-up loses people, and a
+    forum that nobody visits answers nothing.
+  </p>
+  <p>
+    <strong>Forum channels.</strong> Since Discord added <a href="/guides/discord-forum-channels">forum channels</a>,
+    questions get a title, tags and their own thread instead of drowning in a busy chat. For many servers that is
+    structure enough.
+  </p>
+
+  <h2>Where Discourse wins</h2>
+  <p>
+    <strong>Answers outlive the conversation.</strong> A Discourse topic is a permanent, linkable page. Months
+    later, someone with the same error finds it on Google and never needs to ask. In Discord, the same answer is
+    invisible to anyone outside the server and hard to find even inside it.
+  </p>
+  <p>
+    <strong>Solved is a first-class state.</strong> With the Solved plugin, the accepted answer is highlighted
+    under the question, and search engines see it too.
+  </p>
+  <p>
+    <strong>Long-form discussion.</strong> Proposals, design discussions and detailed bug reports read better as
+    forum topics than as chat.
+  </p>
+
+  <h2>The real cost of choosing Discord for support</h2>
+  <p>
+    The trade-off shows up a few months in. The same questions come back every week, because the answers are
+    buried in threads that title search doesn't find and Google can't see. Helpers start pasting the same
+    links, or stop answering. Moving everything to a forum would fix findability, but costs you the community
+    that made Discord worth it.
+  </p>
+
+  <h2>Getting both: Discord for talking, the web for answers</h2>
+  <p>
+    <a href="/">Dejavue</a> is a Discord bot that adds the parts of a forum that Discord lacks, without moving
+    anyone:
+  </p>
+  <ul>
+    <li><strong>A solved state:</strong> a Mark as solved button stores the accepted answer and swaps your solved and unsolved tags.</li>
+    <li><strong>Search by meaning:</strong> repeat questions get an automatic reply with the earlier solved threads, even when worded differently.</li>
+    <li><strong>Public pages Google can index:</strong> publish chosen channels as a help site on a <code>dejavue.app</code> subdomain or your own domain, each solved thread a page with the question and accepted answer. Off by default; members appear under aliases.</li>
+    <li><strong>Open source:</strong> AGPL-3.0 and self-hostable, much like Discourse itself.</li>
+  </ul>
+  <figure>
+    <img
+      src="/media/carousel-5-public-kb.png"
+      alt="A public help site generated by Dejavue from a Discord server's solved forum threads."
+      width="3072"
+      height="1728"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Solved Discord threads published as a help site: searchable like a forum, with the conversation staying on Discord.</figcaption>
+  </figure>
+  <p>
+    If your community is already on Discord, that is usually the cheaper path: you keep the chat your members
+    like and gain the searchable archive a forum would have given you.
+  </p>
+  <p style="font-size:14px; color:#6F7596;">
+    Discourse is a trademark of Civilized Discourse Construction Kit, Inc. Feature descriptions are based on
+    <a href="https://www.discourse.org/" rel="noopener">discourse.org</a> and
+    <a href="https://support.discord.com/hc/en-us/articles/6208479917079-Forum-Channels-FAQ" rel="noopener">Discord’s Forum Channels FAQ</a>
+    as of December 2026.
+  </p>
+</GuideLayout>

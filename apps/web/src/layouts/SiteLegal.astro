@@ -16,7 +16,7 @@ interface Props {
   updated?: string;
 }
 const { title, description, heading, sub, active, updated } = Astro.props;
-const origin = publicOrigin(Astro.request);
+const origin = publicOrigin(Astro.request, Astro.locals);
 const tabs = [
   { key: 'imprint', href: '/imprint', label: 'Impressum' },
   { key: 'privacy', href: '/privacy', label: 'Privacy Policy' },

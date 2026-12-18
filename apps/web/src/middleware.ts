@@ -3,6 +3,7 @@ import { defineMiddleware } from 'astro:middleware';
 import { getDb, getGuildByCustomDomain, getGuildBySlug, resolveGuildTier } from '@dejavue/db';
 import { clientIp } from './lib/clientIp';
 import { gateCookieName, gateHtml, gateToken, isUnlocked } from './lib/gate';
+import { MARKETING_PATHS } from './lib/marketing';
 import { POSTHOG_PROXY_PREFIX, proxyToPosthog } from './lib/posthogProxy';
 import { takeAll } from './lib/rateLimit';
 import { slugOnBaseDomain } from './lib/tenantHost';
@@ -99,7 +100,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // These public pages have no tenant data. The configured marketing host
   // is reserved, so serving it should not depend on a domain lookup in Postgres.
   const path = new URL(context.request.url).pathname;
-  if (baseDomain && host === baseDomain && ['/', '/sitemap.xml', '/robots.txt'].includes(path)) {
+  if (baseDomain && host === baseDomain && MARKETING_PATHS.includes(path)) {
     context.locals.slug = null;
     return next();
   }
@@ -192,8 +193,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
       }
 
       // /api/health is exempt like /mcp: it exposes no tenant data and deploy
-      // orchestration can't hold a passphrase cookie.
-      if (url.pathname !== '/mcp' && url.pathname !== '/api/health') {
+      // orchestration can't hold a passphrase cookie. So is /robots.txt, which for a
+      // private KB says `Disallow: /` (robots.txt.ts): crawlers can't hold the cookie
+      // either, and a gate page served as robots.txt reads to them as "allow all".
+      if (url.pathname !== '/mcp' && url.pathname !== '/api/health' && url.pathname !== '/robots.txt') {
         const unlocked = isUnlocked(
           context.cookies.get(gateCookieName(guild.guildId))?.value,
           guild.guildId,

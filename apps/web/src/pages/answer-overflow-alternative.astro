@@ -1,0 +1,133 @@
+---
+// Comparison page for "answer overflow" (~210 US searches a month, Keyword Planner
+// 2026-12). This is comparative advertising (§6 UWG / Directive 2006/114/EC): every
+// Answer Overflow statement below comes from docs/POSITIONING.md §9 (sources A1–A6, as of
+// 2026-10-30) and must stay objective, verifiable and dated. Re-check §9 before editing,
+// keep the same wording as components/CompareSection.astro, and never add adjectives
+// about Answer Overflow.
+import GuideLayout, { type Faq } from '../layouts/GuideLayout.astro';
+
+if (Astro.locals.slug !== null || Astro.locals.tenant) return new Response('Not found', { status: 404 });
+
+const faqs: Faq[] = [
+  {
+    q: 'What is Answer Overflow?',
+    a: 'Answer Overflow is an open-source (MIT) Discord bot that turns forum posts and threads into public web pages on answeroverflow.com, so search engines and AI assistants can find them. It has a Mark Solution command, a solved tag and a View Similar Threads button.',
+  },
+  {
+    q: 'What is the main difference between Dejavue and Answer Overflow?',
+    a: 'Answer Overflow is built to make Discord content findable on the web. Dejavue is built to stop repeat questions inside Discord: it replies to every new forum post with matching solved threads, can close the repeat in one click, and also publishes an opt-in help site.',
+  },
+  {
+    q: 'Can I use my own domain?',
+    a: 'With Dejavue, a custom domain is a one-time €29.99 purchase on any plan, including Free. Answer Overflow lists a custom domain on its Advanced plan at $250 a month (as of October 2026).',
+  },
+  {
+    q: 'Can I switch from Answer Overflow to Dejavue?',
+    a: 'Yes. Add Dejavue, run /dejavue setup on your help forum and /dejavue rescan to import its history; Dejavue creates its own solved and unsolved tags. Running two bots that both ask people to mark solutions in the same forum is confusing, so remove one from that forum once you have decided.',
+  },
+];
+---
+
+<GuideLayout
+  title="Answer Overflow Alternative for Discord: Dejavue"
+  description="An Answer Overflow alternative: how Dejavue compares on duplicate replies, solved threads, text channels, name privacy, self-hosting and price."
+  path="/answer-overflow-alternative"
+  eyebrow="Alternative"
+  heading="An Answer Overflow alternative that answers the repeat question in Discord"
+  lede="Answer Overflow and Dejavue both turn solved Discord threads into web pages. They differ in what happens inside Discord when the same question comes back, and in a few things that matter to privacy-minded and self-hosting communities."
+  ctaPrefix="vs-answer-overflow"
+  ctaHeading="Try it on one forum"
+  ctaText="Add Dejavue, run /dejavue setup on a help forum and import its history. The free plan includes semantic duplicate detection and a help site on your own subdomain."
+  faqs={faqs}
+>
+  <h2>Two bots, two goals</h2>
+  <p>
+    <strong>Answer Overflow</strong> is an open-source bot whose main job is getting Discord content onto the web:
+    it turns forum posts and threads into public pages so that Google and AI assistants find them.
+  </p>
+  <p>
+    <strong>Dejavue</strong> starts inside Discord. Its main job is the moment someone asks a question that was
+    already solved: it replies in the new post with the earlier threads, and a moderator or the author can close
+    the repeat with one click. The public help site comes on top, and is off until you turn it on.
+  </p>
+  <p>
+    If your only goal is search traffic from Discord content and you are happy with hosted, ad-supported pages,
+    Answer Overflow's free plan does that. If your helpers are tired of answering the same thing every week, read
+    on.
+  </p>
+
+  <h2>Feature comparison</h2>
+  <div class="guide-table-wrap">
+    <table class="guide-table">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">Dejavue</th><th scope="col">Answer Overflow</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Replies to a repeat question with the earlier answer</td><td>Automatically on every new forum post, with one-click close</td><td>On request, via a “View Similar Threads” button</td></tr>
+        <tr><td>Lets members mark a thread as solved</td><td>Button, form or right-click; tags swap automatically</td><td>“Mark Solution” command and solved tag</td></tr>
+        <tr><td>Also works in regular text channels</td><td>Splits the chat into conversations</td><td>Threads only; can open one thread per message</td></tr>
+        <tr><td>Public help site that Google can index</td><td>Free subdomain; own domain €29.99 once</td><td>Hosted by Answer Overflow; own domain $250/mo</td></tr>
+        <tr><td>Hides members’ Discord names on public pages</td><td>Always, as aliases like “Helper 1”</td><td>Optional setting, off by default</td></tr>
+        <tr><td>Open source and self-hostable</td><td>AGPL-3.0; every feature when self-hosted</td><td>MIT-licensed code; self-hosting planned</td></tr>
+        <tr><td>Price</td><td>Free plan; ad-free from €4.99/mo per server</td><td>Free with ads; Advanced plan $250/mo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14px; color:#6F7596;">
+    Based on each product's public website, documentation and published source code as of October 2026. Answer
+    Overflow is a trademark of its owner. Spotted a mistake? Write to
+    <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a> and we will correct it.
+  </p>
+
+  <h2>What Dejavue adds</h2>
+  <h3>Duplicate replies on every post</h3>
+  <p>
+    A few seconds after a new forum post lands, Dejavue compares it by meaning with your solved threads and
+    replies with up to three matches. <strong>Use this answer &amp; close</strong> posts the earlier answer, marks
+    the post solved and folds it under the original, so your help site keeps one page per question instead of
+    ten near-copies. On Plus and above, the reply includes an AI-drafted answer written from those threads.
+  </p>
+  <figure>
+    <img
+      src="/media/carousel-1-duplicate-detected.png"
+      alt="Dejavue replying to a repeat Discord question with matching solved threads and a one-click close button."
+      width="3072"
+      height="1728"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+
+  <h3>Regular text channels, too</h3>
+  <p>
+    Not every server has moved support into a forum. Dejavue can track normal text and announcement channels,
+    split the chat into conversations and make them searchable, without asking members to open threads.
+  </p>
+
+  <h3>Names stay private, always</h3>
+  <p>
+    On Dejavue's public pages, speakers always appear as "Original poster", "Helper 1", "Helper 2". There is no
+    setting to forget. Members can also opt out of being archived at all with <code>/dejavue privacy</code>.
+  </p>
+
+  <h3>Your own domain without a monthly fee</h3>
+  <p>
+    Every help site can live on a free <code>yourname.dejavue.app</code> address. Moving it to
+    <code>help.yourdomain.com</code> is a one-time purchase, on any plan.
+  </p>
+
+  <h3>Host it yourself today</h3>
+  <p>
+    Dejavue is AGPL-3.0. One <code>docker compose up</code> runs the bot, worker and website on your own server
+    with every feature unlocked and no licence key, and embeddings can run locally on the CPU.
+  </p>
+
+  <h3>Moderator tools around the loop</h3>
+  <p>
+    Stale-question nudges that ping a helper role, an off-topic guard that suggests the right channel, resolution
+    rate and top-helper stats, and on paid plans clustering of recurring questions and an auto-FAQ. On Pro and
+    Max, an <a href="/discord-mcp-server">MCP server</a> lets members query your answers from Claude, ChatGPT or
+    Cursor.
+  </p>
+</GuideLayout>

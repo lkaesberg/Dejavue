@@ -12,7 +12,7 @@ import { publicOrigin } from '../lib/origin';
 const { tenant, cfg, slug, tier } = Astro.locals;
 const notFound = slug !== null && tenant === null;
 if (notFound) Astro.response.status = 404;
-const origin = publicOrigin(Astro.request);
+const origin = publicOrigin(Astro.request, Astro.locals);
 const brand = brandOf(cfg, tenant?.slug ?? undefined);
 const limits = tierLimits(tier);
 const sections = [

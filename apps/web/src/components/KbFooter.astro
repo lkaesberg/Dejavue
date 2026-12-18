@@ -1,4 +1,5 @@
 ---
+import { MARKETING_URL } from '../lib/marketing';
 import { brandOf } from '../lib/theme';
 import Echo from './Echo.astro';
 
@@ -14,10 +15,16 @@ const brand = brandOf(cfg, tenant?.slug ?? undefined);
   <div class="kb-bound" style="padding-top:20px; padding-bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
     {
       branded ? (
-        <div style="display:flex; align-items:center; gap:8px;">
-          <Echo tile="none" bubbleFill="#4F46E5" checkFill="#2DD4BF" showEcho={false} size={28} />
-          <span style="font-size:13px; color:var(--textmut);">Knowledge base by</span>
-          <span style="font-family:var(--headfont); font-weight:700; font-size:16px; letter-spacing:-0.02em; color:var(--textmid);">dejavue</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          {/* The one link back to the product from every free knowledge base. A branded
+              anchor ("Powered by Dejavue"), never keyword text: it is a template link that
+              appears on many sites, which Google only tolerates as plain attribution. */}
+          <a href={MARKETING_URL} class="kb-link" style="display:flex; align-items:center; gap:8px;">
+            <Echo tile="none" bubbleFill="#4F46E5" checkFill="#2DD4BF" showEcho={false} size={28} />
+            <span style="font-size:13px; color:var(--textmut);">Powered by</span>
+            <span style="font-family:var(--headfont); font-weight:700; font-size:16px; letter-spacing:-0.02em; color:var(--textmid);">Dejavue</span>
+          </a>
+          <span style="font-size:12.5px; color:var(--textmut);">· a free Discord bot that turns solved threads into a help site</span>
         </div>
       ) : (
         <span style="font-family:var(--headfont); font-weight:700; font-size:16px; letter-spacing:-0.02em; color:var(--textmid);">{brand} Help Center</span>
