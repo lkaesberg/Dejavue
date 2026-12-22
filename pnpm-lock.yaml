@@ -26,6 +26,7 @@ overrides:
   ws@>=8.0.0 <8.23.1: ^8.23.1
   css-what@<8.1.0: ^8.1.0
   semver@>=7.0.0 <7.8.6: ^7.8.6
+  cron-parser@>=5.0.0 <5.10.1: ~5.10.1
 
 importers:
 
@@ -1428,8 +1429,8 @@ packages:
   core-js@3.50.0:
     resolution: {integrity: sha512-BRWgOLKkFeCgRudR6zrs8p9XJZcE14grzKMMssoYrk6krtuEZ7MTKPIY5RzOnqsEKIR9kst7wNzphttraT+Yqw==}
 
-  cron-parser@5.5.0:
-    resolution: {integrity: sha512-oML4lKUXxizYswqmxuOCpgFS8BNUJpIu6k/2HVHyaL8Ynnf3wdf9tkns0yRdJLSIjkJ+b0DXHMZEHGpMwjnPww==}
+  cron-parser@5.10.7:
+    resolution: {integrity: sha512-ST6Y7vq40qyah/5sGTKpj2DpABiRL9khy8xC+amICUXbwAWXzzzWs11wxyV/hG+SVQHMLyUKRxBZpqElsJo8+Q==}
     engines: {node: '>=18'}
 
   crossws@0.3.5:
@@ -4118,7 +4119,7 @@ snapshots:
 
   core-js@3.50.0: {}
 
-  cron-parser@5.5.0:
+  cron-parser@5.10.7:
     dependencies:
       luxon: 3.7.2
 
@@ -4752,7 +4753,7 @@ snapshots:
 
   pg-boss@12.19.1:
     dependencies:
-      cron-parser: 5.5.0
+      cron-parser: 5.10.7
       pg: 8.21.0
       serialize-error: 13.0.1
     transitivePeerDependencies:
