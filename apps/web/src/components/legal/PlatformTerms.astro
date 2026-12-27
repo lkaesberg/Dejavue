@@ -1,9 +1,11 @@
 ---
 // Platform Terms of Service. Core legal positioning: dejavue is a technical
 // hosting/publishing service (Art. 6/8 DSA); the Discord communities that enable
-// publishing ("operators") are solely responsible for their content, must keep
+// publishing ("operators") are responsible for their content, must keep
 // their own imprint (§ 4), and act as data controllers with dejavue as their
-// Art. 28 processor (§ 5). Payments run entirely through Discord's checkout.
+// Art. 28 processor (§ 5). We are the seller of paid tiers; Discord's checkout
+// collects the payment (§ 3). Section numbers 1–10 are referenced from the bot
+// (customize.ts, kbGate.ts) — add new sections after § 10 instead of renumbering.
 import SiteLegal from '../../layouts/SiteLegal.astro';
 ---
 
@@ -13,7 +15,7 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
   heading="Terms of Service"
   sub="These terms govern the dejavue Discord bot, the website dejavue.app, and the knowledge bases hosted on this platform."
   active="terms"
-  updated="1 November 2026"
+  updated="27 December 2026"
 >
   <h2>1. Provider and scope</h2>
   <p>
@@ -27,6 +29,16 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
     base or uses its search or MCP endpoint (“<strong>visitors</strong>”). By adding the bot to a server, or by
     using a hosted knowledge base, you accept these terms. Discord’s own terms of service apply separately to your
     use of Discord and are not affected.
+  </p>
+  <p>
+    <strong>Minimum age.</strong> You may use the service only if you have reached the minimum age that Discord sets
+    for your country. Paid tiers and add-ons may only be bought by persons who are of legal age or act with the
+    consent of their legal guardians.
+  </p>
+  <p>
+    In these terms, a “consumer” is a natural person acting for purposes that are predominantly outside their trade,
+    business or profession (Section 13 of the German Civil Code, BGB), and a “business” is anyone acting in the
+    exercise of their trade, business or profession (Section 14 BGB).
   </p>
 
   <h2>2. The service — and our role</h2>
@@ -44,6 +56,23 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
     pre-review, curate, endorse, or adopt the content, and we have no general obligation to monitor it (Art. 8
     DSA). Author identities are aliased on the public pages by design.
   </p>
+  <p>
+    <strong>Automated and AI-generated output.</strong> Duplicate suggestions, the channel-fit and off-topic checks,
+    drafted answers, summaries, topic clusters and FAQ entries are produced automatically, in part by third-party AI
+    models, from the content of the respective community. They can be wrong, incomplete or out of date. We do not
+    review them, and they are not professional advice. Operators decide which of these features run on their server,
+    and they check generated text before they rely on it or leave it published. A particular accuracy or result is
+    not part of what we owe.
+  </p>
+  <p>
+    <strong>What the platform is not designed for.</strong> The passphrase gate of a private knowledge base is a
+    shared passphrase; it is not designed to protect confidential information. Published pages and the MCP endpoint
+    can be read, copied and indexed by search engines, AI assistants and other third parties, and we cannot recall
+    such copies after content has been unpublished. Content returned by search or by the MCP endpoint is community
+    content that we have not checked. Content leaves a knowledge base when it is deleted in Discord or when its
+    author opts out (<a href="/privacy">Privacy Policy</a>, section 5), so keeping a particular piece of content
+    available is not part of what we owe. Your statutory rights in the event of defects remain unaffected.
+  </p>
 
   <h2>3. Tiers, purchases, and AI credits</h2>
   <p>
@@ -53,10 +82,20 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
   </p>
   <ul>
     <li>
-      <strong>Purchases run through Discord.</strong> All subscriptions and add-ons are bought exclusively via
-      Discord’s Premium Apps checkout. Billing, prices and taxes shown at checkout, payment processing,
-      cancellation, refunds, and any statutory withdrawal (cancellation) rights are handled within Discord under
-      Discord’s applicable paid-services terms and policies. We do not receive or store payment details.
+      <strong>We are the seller; payment runs through Discord.</strong> All subscriptions and add-ons are bought
+      exclusively via Discord’s Premium Apps checkout. Your contract for the purchased tier or add-on is with us.
+      Discord (Discord Netherlands B.V. or Discord Inc., depending on which entity Discord names for your country of
+      residence) collects the payment on our behalf. Billing, the prices and taxes shown at checkout, payment
+      processing and refunds run through Discord under
+      <a href="https://discord.com/terms/paid-services-terms" rel="noopener">Discord’s Paid Services Terms</a>. We do
+      not receive or store payment details.
+    </li>
+    <li>
+      <strong>Subscriptions and cancellation.</strong> Subscriptions renew until they are cancelled. You can cancel
+      at any time with effect from the end of the current billing period, either in Discord’s subscription settings
+      or by e-mail to <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a>, stating your Discord
+      username and the server. Because Discord charges the subscription, please also end it in Discord when you
+      cancel by e-mail.
     </li>
     <li>
       <strong>AI credits</strong> meter the AI features: 1 credit corresponds to 1,000 AI-model tokens. Monthly
@@ -77,6 +116,52 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
     </li>
   </ul>
 
+  <h3>Right of withdrawal for consumers</h3>
+  <p>
+    If you buy a paid tier or add-on as a consumer, you have the right to withdraw from this contract within 14 days
+    without giving any reason. The withdrawal period will expire after 14 days from the day of the conclusion of the
+    contract.
+  </p>
+  <p>
+    To exercise the right of withdrawal, you must inform us (our name and postal address are in section 1; e-mail:
+    <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a>) of your decision to withdraw from this
+    contract by an unequivocal statement (e.g. a letter sent by post or an e-mail). You may use the model withdrawal
+    form below, but it is not obligatory. To meet the withdrawal deadline, it is sufficient for you to send your
+    communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.
+  </p>
+  <p>
+    <strong>Effects of withdrawal.</strong> If you withdraw from this contract, we shall reimburse to you all
+    payments received from you without undue delay and in any event not later than 14 days from the day on which we
+    are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the
+    same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in
+    any event, you will not incur any fees as a result of such reimbursement. If you requested to begin the
+    performance of services during the withdrawal period, you shall pay us an amount which is in proportion to what
+    has been provided until you have communicated to us your withdrawal from this contract, in comparison with the
+    full coverage of the contract.
+  </p>
+  <p>
+    <strong>Early expiry.</strong> The right of withdrawal ends before the 14 days are over only where the law says
+    so. For services, in particular subscriptions (Section 356(4) BGB): once we have fully performed the service, if
+    before we started you expressly agreed that we begin before the withdrawal period ends and confirmed that you
+    know the right ends on full performance. For digital content that is not supplied on a tangible medium (Section
+    356(5) BGB): once we have begun performance after you expressly agreed that we begin before the withdrawal
+    period ends, confirmed that you know you thereby lose the right, and we provided you with a confirmation of the
+    contract.
+  </p>
+  <p>
+    <strong>How it is handled.</strong> You paid through Discord, so the refund is executed through Discord, to the
+    payment method you used. Please tell us your Discord username or ID and the server the purchase is for, so that
+    we can find it. For a subscription, please also end it in Discord’s subscription settings so that it is not
+    charged again.
+  </p>
+  <p>
+    <strong>Model withdrawal form</strong> (complete and return this form only if you wish to withdraw from the
+    contract): To the provider named in section 1, e-mail contact@wksolutions.de — I/We (*) hereby give notice that
+    I/We (*) withdraw from my/our (*) contract for the provision of the following service: … — Ordered on (*) /
+    received on (*): … — Name of consumer(s): … — Address of consumer(s): … — Discord username or ID, and server: …
+    — Signature of consumer(s) (only if this form is notified on paper) — Date. (*) Delete as appropriate.
+  </p>
+
   <h2>4. Operator obligations</h2>
   <p>As an operator, you set up and run your knowledge base on your own responsibility. You warrant and agree:</p>
   <ul>
@@ -96,7 +181,7 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
       law applicable to you requires further notices (e.g. your own privacy information), you provide them.
     </li>
     <li>
-      <strong>Content responsibility.</strong> You are solely responsible for the published content. It must not
+      <strong>Content responsibility.</strong> You are responsible for the content you publish. It must not
       infringe any law or third-party rights (including copyright, trademarks, personality and data-protection
       rights) and must not contain the personal data of identifiable persons beyond the aliased form the platform
       provides — do not publish channels in which members share private or identifying information.
@@ -106,28 +191,83 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
       parties promptly, and you unpublish affected content without undue delay when required.
     </li>
     <li>
-      <strong>Custom domains.</strong> You only connect domains you are entitled to use.
+      <strong>Custom domains.</strong> You only connect domains you are entitled to use, and you look after their
+      DNS settings yourself.
     </li>
     <li>
-      <strong>Indemnity.</strong> You indemnify us against reasonable costs and damages from third-party claims
-      arising from your content or your breach of this section, unless you are not responsible for the breach. Our
+      <strong>Indemnity.</strong> If a third party makes a claim against us because you culpably breached these
+      terms or the law when using the service, for example through content you publish, you will indemnify us
+      against that claim and reimburse the reasonable costs of our legal defence. This does not apply to the extent
+      that you are not responsible for the breach. We will inform you of such a claim without undue delay. Our
       statutory duties as a hosting provider (e.g. removal upon notice) remain unaffected.
     </li>
   </ul>
 
   <h2>5. Data processing (operators)</h2>
   <p>
-    For personal data contained in the content you publish (see the <a href="/privacy">Privacy Policy</a>, section
-    5), <strong>you are the controller and we process the data on your behalf</strong> pursuant to Art. 28 GDPR.
-    This section constitutes the data-processing agreement between you and us: we process such data only to provide
-    the service as described in these terms and per your documented instructions (your settings in the bot);
-    persons authorized to process it are bound to confidentiality; we implement appropriate technical and
-    organizational measures (TLS transport encryption, access controls, author aliasing by design); we assist you,
-    as far as reasonable, with data-subject requests and your obligations under Art. 32 to 36 GDPR; upon termination
-    we delete the published content and derived data as described in § 9. You authorize the sub-processors listed
-    in the Privacy Policy (hosting infrastructure; OpenRouter, Inc. for AI features); we will inform you of
-    intended changes via the service, and you may object for important data-protection reasons.
+    For personal data contained in the content the bot processes on your server (see the
+    <a href="/privacy">Privacy Policy</a>, section 5), <strong>you are the controller and we process the data on
+    your behalf</strong> pursuant to Art. 28 GDPR. This section constitutes the data-processing agreement between
+    you and us; it is concluded in electronic form (Art. 28(9) GDPR) when you add the bot to your server.
   </p>
+  <ul>
+    <li>
+      <strong>Subject matter, nature and purpose.</strong> Indexing the channels you select in order to detect
+      duplicate questions, search and archive solved threads, run the AI features you enable, and publish the
+      threads you choose to publish. This covers everything the bot stores from the channels you select, whether
+      or not it is published.
+    </li>
+    <li>
+      <strong>Data and data subjects.</strong> Message text, thread titles, timestamps, solved status, reaction
+      counts, attachments and the numeric Discord user IDs of message authors, plus data derived from them
+      (embeddings, summaries, topic clusters, FAQ entries). Data subjects are the members of your server and any
+      person mentioned in their messages.
+    </li>
+    <li>
+      <strong>Duration.</strong> For as long as the bot is in your server, and until the deletion described in § 9.
+    </li>
+    <li>
+      <strong>Instructions.</strong> We process this data only to provide the service as described in these terms
+      and on your documented instructions (your settings in the bot, and instructions you send us in text form),
+      including with regard to transfers to a third country. We tell you without undue delay if we believe an
+      instruction infringes data-protection law.
+    </li>
+    <li>
+      <strong>Confidentiality and security.</strong> Persons authorized to process the data are bound to
+      confidentiality. We implement appropriate technical and organizational measures (TLS transport encryption,
+      access controls, author aliasing by design).
+    </li>
+    <li>
+      <strong>Sub-processors.</strong> You authorize the following sub-processors: Hetzner Online GmbH, Germany
+      (hosting); Cloudflare, Inc., USA (network and TLS termination in front of the website and the knowledge
+      bases); and, only when AI features are used, OpenRouter, Inc., USA, together with the AI model providers it
+      routes a request to, which may be located outside the European Economic Area. Transfers to the United States
+      take place on the basis of the EU–US Data Privacy Framework where the provider is certified, otherwise on
+      standard contractual clauses. We impose the data-protection obligations of this section on every
+      sub-processor and remain liable to you for its compliance (Art. 28(4) GDPR). We will inform you of intended
+      changes via the service, and you may object for important data-protection reasons.
+    </li>
+    <li>
+      <strong>Assistance.</strong> We assist you, as far as reasonable, with data-subject requests and with your
+      obligations under Art. 32 to 36 GDPR, and we notify you without undue delay when we become aware of a
+      personal-data breach that affects your data.
+    </li>
+    <li>
+      <strong>Deletion or return.</strong> At the end of the processing we delete the content and derived data as
+      described in § 9. If you ask us before that deletion, we return the stored content to you in a common format
+      instead.
+    </li>
+    <li>
+      <strong>Audits.</strong> We give you the information needed to demonstrate compliance with this section and
+      allow for and contribute to audits, including inspections, by you or an auditor you mandate who is bound to
+      confidentiality: normally in writing and, where that is not enough, by an inspection on reasonable notice
+      during business hours, on site or remotely.
+    </li>
+    <li>
+      <strong>Your responsibility.</strong> As controller you are responsible for the lawfulness of the processing,
+      in particular for its legal basis, for informing your members, and for what you decide to publish.
+    </li>
+  </ul>
 
   <h2>6. Acceptable use (everyone)</h2>
   <p>When using the service, you must not:</p>
@@ -142,23 +282,50 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
   <h2>7. Content moderation and reporting</h2>
   <p>
     Illegal content or violations of these terms can be reported to
-    <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a> with the URL and the reasons (see the
-    <a href="/imprint">Impressum</a> for details of the Art. 16 DSA notice procedure). We review notices promptly.
+    <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a> (see the
+    <a href="/imprint">Impressum</a> for the Art. 16 DSA notice procedure and our contact point). So that we can act
+    on a notice, please include:
+  </p>
+  <ul>
+    <li>the exact URL or URLs of the content,</li>
+    <li>a substantiated explanation of why you consider the content illegal or in breach of these terms,</li>
+    <li>your name and e-mail address,</li>
+    <li>a statement that you believe in good faith that the information in your notice is accurate and complete.</li>
+  </ul>
+  <p>
+    We confirm receipt of a notice without undue delay if you gave us an e-mail address. Notices are reviewed by a
+    person, in a timely, diligent and objective manner; we use no automated tools to decide on them. We then tell
+    you our decision and how you can have it reviewed.
+  </p>
+  <p>
     We may unpublish or remove content, disable a knowledge base, or suspend or terminate service to a server if we
-    obtain knowledge of illegal content, or if these terms are violated — proportionately, and where the DSA
-    requires it with a statement of reasons. If you disagree with a decision, reply to the same address and we will
-    re-examine it.
+    obtain knowledge of illegal content, or if these terms are violated — proportionately. The affected operator
+    receives a statement of reasons that names the content, the action taken, the facts and the legal or contractual
+    ground it is based on, and the ways to have it reviewed.
+  </p>
+  <p>
+    <strong>Review.</strong> If you disagree with a decision — as the person who sent a notice or as the operator
+    affected — reply to the same address within six months and we will re-examine it free of charge. You remain free
+    to go to court at any time.
   </p>
 
   <h2>8. Availability and changes to the service</h2>
   <p>
-    The service is provided “as available”. We aim for high availability but do not guarantee uninterrupted
-    operation; maintenance, further development, and factors outside our control (including Discord’s platform and
-    API) can lead to interruptions. We may evolve features over time; where a change materially reduces a paid
-    feature, we will announce it in advance through the service. The knowledge base mirrors content whose source of
-    truth remains your Discord server; we do not warrant permanent retention of derived data (e.g. embeddings,
-    summaries), which can be regenerated.
+    We aim for high availability. Uninterrupted operation or a particular uptime is not part of what we owe;
+    maintenance and further development can lead to interruptions. The service relies on Discord’s platform and
+    API, and its AI features rely on a third-party AI gateway. The knowledge base mirrors content whose source of
+    truth remains your Discord server; permanent retention of derived data (e.g. embeddings, summaries), which can
+    be regenerated, is not part of what we owe.
   </p>
+  <p>
+    <strong>Changes to the service.</strong> We may change the service where there is a valid reason, in particular
+    to adapt it to changes in Discord’s platform, its rules or third-party interfaces, for security reasons or to
+    comply with the law. Such a change costs you nothing extra, and we will tell you about it clearly. If a change
+    more than insignificantly impairs your access to or use of what you paid for, we will inform you within a
+    reasonable time in advance, and you may then end the contract free of charge within 30 days; for a subscription
+    we refund the prepaid fee for the unused period.
+  </p>
+  <p>Your statutory rights in the event of defects remain unaffected.</p>
 
   <h2>9. Content ownership, license, term, and termination</h2>
   <p>
@@ -174,35 +341,112 @@ import SiteLegal from '../../layouts/SiteLegal.astro';
     violations of § 4 or § 6. Records we must keep by law (e.g. entitlement records) remain unaffected. The
     software, brand, and design of the platform remain our property.
   </p>
+  <p>
+    <strong>If we discontinue the service.</strong> One-time purchases (custom domain, history backfill, AI-credit
+    top-ups) apply for as long as we operate the service. We may discontinue the service or individual paid
+    features and will announce this at least 30 days in advance on this page and, where possible, through the bot.
+    In that case we refund subscription fees you prepaid for the time after the end date and, pro rata, top-up
+    credits you bought and have not used. Your statutory rights remain unaffected.
+  </p>
 
   <h2>10. Liability</h2>
   <p>
-    We are liable without limitation for intent and gross negligence, for injury to life, body, or health, under
-    the German Product Liability Act, and where we have given an express guarantee. For simple negligence, we are
-    liable only for breach of essential contractual obligations (obligations whose fulfilment makes the proper
-    performance of the contract possible in the first place and on whose fulfilment you may regularly rely), and
-    limited to the damage typical for this kind of contract and foreseeable at the time of conclusion. For features
-    provided free of charge, we are liable — apart from the cases in the first sentence — only for intent and gross
-    negligence. In all other respects, liability is excluded. This does not shift the burden of proof to your
-    disadvantage.
+    (1) We are liable without limitation for intent and gross negligence, for injury to life, body or health, under
+    the German Product Liability Act (Produkthaftungsgesetz), where we have fraudulently concealed a defect, and to
+    the extent of any guarantee we have expressly given.
   </p>
-
-  <h2>11. Changes to these terms</h2>
   <p>
-    We may amend these terms with effect for the future, in particular to reflect changes in the law, in Discord’s
-    platform, or in the service’s features. Material changes will be announced in advance through the service or on
-    this page with a reasonable notice period; if you do not agree, you can terminate at any time under § 9. The
-    version current at the time of your use, as published on this page, applies.
+    (2) For slight negligence we are liable only if we breach an essential contractual obligation (cardinal duty),
+    that is, an obligation whose fulfilment makes the proper performance of the contract possible in the first
+    place and on whose fulfilment you may regularly rely. In that case our liability is limited to the damage that
+    is typical for this kind of contract and was foreseeable when the contract was concluded.
+  </p>
+  <p>
+    (3) If you act as a business (Unternehmer, Section 14 BGB), our liability under paragraph 2 is additionally
+    limited, for all claims in a calendar year, to the fees you paid us in the twelve months before the event giving
+    rise to the claim.
+  </p>
+  <p>
+    (4) Where we provide something free of charge (for example the free tier, the website and the hosted pages for
+    visitors), paragraph 2 does not apply: apart from the cases in paragraph 1, we are not liable for slight
+    negligence.
+  </p>
+  <p>
+    (5) If data is lost, our liability under paragraph 2 is limited to the effort that would have been needed to
+    restore it if you had kept regular backups appropriate to its importance.
+  </p>
+  <p>
+    (6) We are not responsible for disruptions that lie outside our control and that we did not cause, for example
+    failures of, restrictions on or changes to Discord’s platform and API, the DNS of your custom domain or your
+    internet connection, or force majeure.
+  </p>
+  <p>(7) Any further liability is excluded.</p>
+  <p>
+    (8) These rules also apply in favour of our partners (Gesellschafter), legal representatives, employees and
+    other persons we use to perform our obligations.
+  </p>
+  <p>
+    (9) Your statutory rights in the event of defects, in particular under Sections 327 ff. of the German Civil
+    Code (BGB), and your rights under data protection law remain unaffected.
   </p>
 
-  <h2>12. Final provisions</h2>
+  <h2>11. If you live outside the EEA, the United Kingdom and Switzerland</h2>
+  <p>
+    If your habitual residence is outside the European Economic Area, the United Kingdom and Switzerland, the
+    following applies in addition to § 10, as far as the mandatory law of your country of residence allows:
+  </p>
+  <ul>
+    <li>
+      THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE”, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR
+      STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+      NON-INFRINGEMENT.
+    </li>
+    <li>
+      WE ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR LOSS
+      OF DATA, PROFITS, REVENUE OR GOODWILL.
+    </li>
+    <li>
+      OUR TOTAL LIABILITY FOR ALL CLAIMS RELATING TO THE SERVICE IS LIMITED TO THE GREATER OF THE AMOUNT YOU PAID FOR
+      THE SERVICE IN THE TWELVE MONTHS BEFORE THE CLAIM AROSE AND EUR 100.
+    </li>
+    <li>
+      You may bring claims only in your individual capacity, not as a plaintiff or class member in a class,
+      collective or representative proceeding.
+    </li>
+    <li>A claim must be brought within one year after it arose.</li>
+  </ul>
+  <p>
+    Paragraph 1 of § 10 remains unaffected. This section does not apply to you if you live in the EEA, the United
+    Kingdom or Switzerland.
+  </p>
+
+  <h2>12. Changes to these terms</h2>
+  <p>
+    We may update these terms for the future, for example when the service or the law changes. The current version
+    is always at this address, with the date of the last change. For an existing contract (a purchase you have
+    already made or a running subscription) a new version applies only once you have agreed to it, for example in
+    Discord or by e-mail. Changes that are solely to your advantage apply from publication.
+  </p>
+
+  <h2>13. Final provisions</h2>
   <p>
     German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. If you are a
-    consumer habitually resident in the EU, the mandatory consumer-protection provisions of your country of
-    residence remain unaffected. If you are a merchant, a legal entity under public law, or a special fund under
-    public law, the exclusive place of jurisdiction is Göttingen, Germany. We are neither willing nor obliged to
-    participate in dispute-resolution proceedings before a consumer arbitration board (§ 36 VSBG). Should
-    individual provisions of these terms be invalid, the remainder stays in force. These terms are provided in
-    English; questions are welcome at <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a>.
+    consumer, this choice of law does not deprive you of the protection of the mandatory provisions of the law of
+    the country in which you habitually reside.
+  </p>
+  <p>
+    If you are a merchant (Kaufmann), a legal entity under public law or a special fund under public law, or if you
+    have no general place of jurisdiction in Germany or another EU member state, the exclusive place of jurisdiction
+    for all disputes arising from these terms is Göttingen, Germany. Mandatory statutory places of jurisdiction, in
+    particular for consumers, remain unaffected.
+  </p>
+  <p>
+    We are not willing or obliged to take part in dispute resolution proceedings before a consumer arbitration board
+    (Section 36 VSBG).
+  </p>
+  <p>
+    If a provision of these terms is or becomes invalid, the remaining provisions stay in force; the statutory rules
+    apply in place of the invalid provision. These terms are provided in English; questions are welcome at
+    <a href="mailto:contact@wksolutions.de">contact@wksolutions.de</a>.
   </p>
 </SiteLegal>

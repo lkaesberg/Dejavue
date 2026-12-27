@@ -1,5 +1,5 @@
 ---
-import { tierLimits } from '@dejavue/core';
+import { getEnv, tierLimits } from '@dejavue/core';
 import { getDb, getPublishedThreads, getTopClusters } from '@dejavue/db';
 import ChannelRail from '../components/ChannelRail.astro';
 import KbFooter from '../components/KbFooter.astro';
@@ -15,6 +15,11 @@ if (notFound) Astro.response.status = 404;
 const origin = publicOrigin(Astro.request, Astro.locals);
 const brand = brandOf(cfg, tenant?.slug ?? undefined);
 const limits = tierLimits(tier);
+// Tenant pages name the platform provider and link to the platform's own legal pages on
+// the main site (same origin rule as pages/terms.astro).
+const platformBase = getEnv().KB_PUBLIC_URL;
+const platformPrivacyUrl = new URL('/privacy', platformBase).toString();
+const platformImprintUrl = new URL('/imprint', platformBase).toString();
 const sections = [
   { t: 'What gets published', b: 'Only threads a moderator marked as solved (and channels an admin chose to index) are published here. Open or private threads stay inside Discord.' },
   { t: 'Identities are aliased', b: 'Author names are replaced with neutral aliases like "Original poster" and "Helper 1". No Discord handles, avatars or IDs are shown.' },
@@ -66,6 +71,12 @@ if (tenant) {
                   <p style="font-size:14px; line-height:1.6; color:var(--textmid); margin:6px 0 0;">{s.b}</p>
                 </div>
               ))}
+            </div>
+            <div style="margin-top:28px; border:1px solid var(--border); border-radius:var(--rad); background:var(--surface); padding:16px 18px;">
+              <div style="font-family:var(--headfont); font-weight:600; font-size:15px; letter-spacing:-0.01em; color:var(--text);">Platform</div>
+              <p style="font-size:13.5px; line-height:1.6; color:var(--textmid); margin:6px 0 0;">
+                This knowledge base is hosted on the dejavue platform. Platform provider: WKSolutions GbR, represented by its partners Dr. Jan Philip Wahle and Lars Benedikt Kaesberg, Siedlungsweg 24, 37124 Rosdorf, Germany, <a href="mailto:contact@wksolutions.de" class="kb-link">contact@wksolutions.de</a>. How the platform processes visitors’ data on this site (server logs, cookieless page analytics, the unlock cookie of private knowledge bases and, on free plans, an ad shown only with your consent), and the rights you have, is described in the <a href={platformPrivacyUrl} class="kb-link" style="text-decoration:underline;">platform privacy policy</a>. See also the <a href={platformImprintUrl} class="kb-link" style="text-decoration:underline;">platform imprint</a>.
+              </p>
             </div>
           </div>
         </main>
