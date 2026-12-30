@@ -88,6 +88,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return proxyToPosthog(context.request, context.clientAddress, env.POSTHOG_HOST);
   }
 
+  // The text editor of the marketing pages (wksolution/wksolutions, editor/), behind a passkey and closed to
+  // search engines. Apex only: tenants keep their own /admin path.
+  if (baseDomain && host === baseDomain && pathname === '/admin') return context.redirect('https://edit.wksolutions.de/dejavue', 302);
+
   const slug = extractSubdomain(rawHost);
   context.locals.slug = slug;
   context.locals.tenant = null;
