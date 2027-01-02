@@ -1,6 +1,6 @@
 # Shared image for bot / worker / web / migrate. The service command selects
 # which app to run (see docker-compose.yml).
-FROM node:24.24.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 
 # The slim base has no compilers, dev libraries, git or ssh client: every native
 # dependency ships a prebuilt binary. curl is what the compose healthchecks call.
